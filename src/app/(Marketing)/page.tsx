@@ -6,12 +6,12 @@ import Footer from "@/components/marketing/Footer";
 
 export default function MarketingPage() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
+    <>
       <Navbar />
       <Hero />
       <Pricing />
       <Testimonials />
       <Footer />
-    </div>
+    </>
   );
 }
