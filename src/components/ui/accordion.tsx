@@ -36,6 +36,13 @@ function AccordionTrigger({
       ? ["lucide:plus", "lucide:minus"]
       : ["lucide:chevron-down", "lucide:chevron-up"];
 
+  // some on hover, more on open, back to 0 when closed + not hovering
+  const closedIconClasses =
+    indicator === "plus"
+      ? // plus rotated 90 looks identical, so 45 deg hover is the visible "some"
+        "pointer-events-none absolute inset-0 size-4 text-muted-foreground transition-all duration-200 rotate-0 group-hover/accordion-trigger:rotate-45 group-aria-expanded/accordion-trigger:rotate-90 group-aria-expanded/accordion-trigger:opacity-0 group-aria-expanded/accordion-trigger:scale-75"
+      : "pointer-events-none absolute inset-0 size-4 text-muted-foreground transition-all duration-200 rotate-0 group-hover/accordion-trigger:rotate-12 group-aria-expanded/accordion-trigger:rotate-180 group-aria-expanded/accordion-trigger:opacity-0 group-aria-expanded/accordion-trigger:scale-75";
+
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
@@ -53,7 +60,7 @@ function AccordionTrigger({
             width={16}
             height={16}
             data-slot="accordion-trigger-icon"
-            className="pointer-events-none absolute inset-0 size-4 text-muted-foreground transition-all duration-200 group-aria-expanded/accordion-trigger:rotate-90 group-aria-expanded/accordion-trigger:opacity-0 group-aria-expanded/accordion-trigger:scale-75"
+            className={closedIconClasses}
           />
           <Icon
             icon={openIcon}

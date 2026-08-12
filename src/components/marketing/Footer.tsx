@@ -80,12 +80,12 @@ const sections: { title: string; links: FooterLink[] }[] = [
 export default function Footer() {
   return (
     <footer className="border-t bg-background">
-      <div className="mx-auto max-w-7xl px-6 pt-16 md:pt-20 lg:pt-24 xl:pt-28 2xl:pt-32 pb-10">
+      <div className="mx-auto max-w-7xl px-6 pt-8 md:pt-10 lg:pt-12 xl:pt-16 2xl:pt-20 pb-10">
         {/* Row 1 — about + social */}
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="max-w-md">
             <Logo textClassName="text-[1.5rem]" />
-            <p className="mt-4 text-[0.9375rem] leading-7 text-pretty text-muted-foreground">
+            <p className="mt-3 text-[0.9375rem] leading-7 tracking-[-0.005em] text-pretty text-muted-foreground">
               Post content to multiple social media platforms at the same time, all-in one place. Cross posting made easy.
             </p>
           </div>
@@ -94,7 +94,7 @@ export default function Footer() {
             <h3 className="font-sans text-[0.8125rem] leading-5 font-semibold tracking-[-0.005em] text-foreground">
               Follow along
             </h3>
-            <ul className="-mx-1 mt-4 flex flex-wrap items-center gap-2 md:justify-end">
+            <ul className="-mx-1 mt-3 flex flex-wrap items-center gap-2 md:justify-end">
               {socials.map((social) => (
                 <li key={social.label}>
                   <a
@@ -114,7 +114,7 @@ export default function Footer() {
         {/* Row 2 — legacy footer grid, exact legacy sections */}
         <nav
           aria-label="Footer"
-          className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:grid-cols-[repeat(4,max-content)] lg:justify-between lg:gap-x-12"
+          className="mt-14 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4 lg:grid-cols-[repeat(4,max-content)] lg:justify-between lg:gap-x-12"
         >
           {sections.map((section) => (
             <div key={section.title}>
@@ -123,10 +123,10 @@ export default function Footer() {
               </h3>
               <ul className="mt-4">
                 {section.links.map((link) => (
-                  <li key={link.label} className="pb-2.5 break-inside-avoid">
+                  <li key={link.label} className="pb-2 break-inside-avoid">
                     <a
                       href={link.href}
-                      className="inline-block rounded-sm text-[13px] leading-5 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="inline-block rounded-sm text-[0.8125rem] leading-6 tracking-[-0.005em] text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                       {link.label}
                     </a>
@@ -137,10 +137,10 @@ export default function Footer() {
           ))}
         </nav>
 
-        <Separator className="mt-14 mb-8 opacity-50" />
+        <Separator className="mt-10 mb-6 opacity-50" />
 
         {/* Row 3 — legal + copyright */}
-        <div className="flex flex-col gap-4 text-xs leading-5 tracking-[0.01em] text-muted-foreground md:flex-row-reverse md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 text-xs leading-6 tracking-[-0.005em] text-muted-foreground md:flex-row-reverse md:items-center md:justify-between">
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {legal.map((link) => (
               <li key={link.label}>
