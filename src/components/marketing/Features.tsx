@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import SectionHeader from "./SectionHeader";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ZapIcon,
@@ -13,7 +14,7 @@ import {
 
 const blocks = [
   {
-    eyebrow: "CROSS-POSTING",
+    eyebrow: "Cross-posting",
     title: "Post to all platforms instantly",
     desc: "Publish everywhere in 30 seconds, not 30 minutes. Manage all your personal and brand accounts without switching back and forth. Connect your social media accounts and publish your content across all platforms with a single click — no learning curve required.",
     ctaPrimary: "Start posting",
@@ -21,7 +22,7 @@ const blocks = [
     anchor: "#platforms",
   },
   {
-    eyebrow: "SCHEDULING",
+    eyebrow: "Scheduling",
     title: "Schedule posts effortlessly",
     desc: "Plan your content strategy ahead of time. Schedule posts across all platforms. Customize your posts perfectly per platform. Queue up your posts and let post bridge handle the rest.",
     ctaPrimary: "Start scheduling",
@@ -29,7 +30,7 @@ const blocks = [
     anchor: "#demo",
   },
   {
-    eyebrow: "CONTENT MANAGEMENT",
+    eyebrow: "Content management",
     title: "Manage content efficiently",
     desc: "View all your scheduled and published posts in one place. Track what's been posted, edit upcoming posts, and stay on top of your content strategy.",
     ctaPrimary: "Get started",
@@ -37,7 +38,7 @@ const blocks = [
     anchor: "#pricing",
   },
   {
-    eyebrow: "CONTENT STUDIO",
+    eyebrow: "Content studio",
     title: "Create videos easily",
     desc: "Proven templates to quickly create videos for your brand. Basic drag-and-drop editor to customize for your needs.",
     ctaPrimary: "Try studio",
@@ -49,22 +50,16 @@ const blocks = [
 export default function Features() {
   return (
     <section id="features">
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
         {/* Intro — legacy social proof fallback kept for SEO */}
-        <div className="mx-auto max-w-2xl text-center">
-          <Badge variant="secondary" className="rounded-full">
-            Why Post Bridge
-          </Badge>
-          <h2 className="font-heading mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-            Posting shouldn&apos;t take an hour
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-            Same core features as Buffer & Hootsuite — 1/10th the price,
-            actually simple to use.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Why post bridge"
+          title="Posting shouldn't take an hour."
+          titleMuted="With us it takes 30 seconds."
+          description="Same core features as Buffer & Hootsuite — 1/10th the price, actually simple to use."
+        />
 
-        <div className="mt-12 space-y-16">
+        <div className="mt-10 md:mt-12 space-y-16">
           {blocks.map((b, idx) => (
             <div
               key={b.title}
@@ -72,10 +67,10 @@ export default function Features() {
             >
               {/* Text */}
               <div className={idx % 2 === 1 ? "md:order-2" : ""}>
-                <p className="text-xs font-semibold tracking-widest text-muted-foreground">
+                <p className="text-sm font-medium text-muted-foreground">
                   {b.eyebrow}
                 </p>
-                <h3 className="font-heading mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                <h3 className="font-heading mt-3 text-xl leading-snug font-medium tracking-[-0.02em] md:text-2xl">
                   {b.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">

@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import SectionHeader from "./SectionHeader";
 
 export default function FounderStory() {
   return (
     <section id="founder-story">
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
         <div className="grid gap-8 md:grid-cols-[320px_1fr] md:gap-12 items-start">
           <Card className="overflow-hidden bg-muted/40 p-3">
             <CardContent className="p-0">
@@ -28,13 +29,12 @@ export default function FounderStory() {
           </Card>
 
           <div>
-            <Badge variant="secondary" className="rounded-full">
-              Heyo! it&apos;s jack
-            </Badge>
-            <p className="mt-2 text-xs text-muted-foreground">(the guy who made post bridge)</p>
-            <h2 className="font-heading mt-4 text-2xl font-semibold tracking-tight md:text-3xl">
-              I was spending over 1 hour every single day posting the same content
-            </h2>
+            <SectionHeader
+              align="left"
+              eyebrow="Heyo! it's jack — the guy who made post bridge"
+              title="I was spending over 1 hour every single day"
+              titleMuted="posting the same content."
+            />
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground md:text-base">
               <p>
                 going from one app to another, then switching accounts multiple times, switching back and forth… it

@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    /* Two font classes: `font-heading` (Urbanist) and `font-sans` (Inter, default). */
-    --font-heading: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+    /* Two font classes: `font-heading` (Instrument Sans) and `font-sans` (Inter, default). */
+    --font-heading: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
     --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -60,17 +60,21 @@
     /* Neutrals: Tailwind zinc (hue 286.32). Page sits between white and
        zinc-50 so white cards and popovers lift off it. */
     --background: oklch(0.989 0.002 286.32);
-    --foreground: oklch(0.141 0.005 285.823); /* zinc-950 */
+    /* Text sits between zinc-900 and zinc-950: a softened black, so the
+       headline doesn't slam against the off-white page. Paired with the muted
+       below (between zinc-600 and zinc-700), the two heading lines stay ~0.23 L
+       apart — the same separation the reference uses (#1c1a15 over #56524a). */
+    --foreground: oklch(0.176 0.0055 285.85); /* zinc-900 → 950 */
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.141 0.005 285.823);
+    --card-foreground: oklch(0.176 0.0055 285.85);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.141 0.005 285.823);
+    --popover-foreground: oklch(0.176 0.0055 285.85);
     --primary: oklch(0.54 0.13 153.45);
     --primary-foreground: oklch(1 0 0);
     --secondary: oklch(0.967 0.001 286.375); /* zinc-100 */
     --secondary-foreground: oklch(0.21 0.006 285.885); /* zinc-900 */
     --muted: oklch(0.967 0.001 286.375);
-    --muted-foreground: oklch(0.552 0.016 285.938); /* zinc-500 */
+    --muted-foreground: oklch(0.406 0.015 285.79); /* zinc-600 → 700 */
     --accent: oklch(0.967 0.001 286.375);
     --accent-foreground: oklch(0.21 0.006 285.885);
     --destructive: oklch(0.577 0.245 27.325);
@@ -84,7 +88,7 @@
     --chart-5: oklch(0.442 0.017 285.786); /* zinc-600 */
     --radius: 0.625rem;
     --sidebar: oklch(0.976 0.002 286.32);
-    --sidebar-foreground: oklch(0.141 0.005 285.823);
+    --sidebar-foreground: oklch(0.176 0.0055 285.85);
     --sidebar-primary: oklch(0.54 0.13 153.45);
     --sidebar-primary-foreground: oklch(1 0 0);
     --sidebar-accent: oklch(0.945 0.003 286.32);

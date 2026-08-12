@@ -14,6 +14,7 @@ import {
   CheckmarkCircle02Icon,
   ZapIcon,
 } from "@hugeicons/core-free-icons";
+import SectionHeader from "./SectionHeader";
 
 const platforms = [
   { name: "Twitter/X", icon: NewTwitterIcon, abbr: "X" },
@@ -31,22 +32,16 @@ const platforms = [
 export default function Integrations() {
   return (
     <section id="platforms">
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-xl">
-            <Badge variant="secondary" className="rounded-full">
-              Supported Platforms
-            </Badge>
-            <h2 className="font-heading mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-              These are all the platforms
-              <span className="block text-muted-foreground">
-                you can post to from within post bridge
-              </span>
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-              Connect via official OAuth. Mix multiple accounts per platform. More to come.
-            </p>
-          </div>
+          <SectionHeader
+            align="left"
+            eyebrow="Supported platforms"
+            title="These are all the platforms"
+            titleMuted="you can post to from post bridge."
+            description="Connect via official OAuth. Mix multiple accounts per platform. More to come."
+            className="max-w-2xl"
+          />
           <div className="flex items-center gap-3">
             <div className="hidden text-right md:block">
               <p className="text-sm font-medium">10 platforms supported</p>
@@ -59,7 +54,7 @@ export default function Integrations() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+        <div className="mt-10 md:mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
           {platforms.map((p) => (
             <Card key={p.name} className="group hover:bg-card transition-colors">
               <CardContent className="flex flex-col items-center gap-3 p-5 text-center">
@@ -93,7 +88,7 @@ export default function Integrations() {
               <Badge variant="secondary" className="rounded-full">
                 Developer API
               </Badge>
-              <h3 className="font-heading mt-3 text-lg font-semibold tracking-tight">Build with post bridge</h3>
+              <h3 className="font-heading mt-3 text-lg font-medium tracking-[-0.02em]">Build with post bridge</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Integrate multi-platform posting into your apps and workflows, or use MCP to manage posts directly from AI assistants like Claude. Perfect for agencies, custom tools, and automation.
               </p>

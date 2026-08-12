@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { StarIcon } from "@hugeicons/core-free-icons";
+import SectionHeader from "./SectionHeader";
 
 const testimonials = [
   {
@@ -156,16 +157,14 @@ function Stars() {
 export default function Testimonials() {
   return (
     <section>
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-        <div className="mx-auto max-w-2xl text-center">
-          <Badge variant="secondary" className="rounded-full">Social proof</Badge>
-          <h2 className="font-heading mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
-            post bridge is loved by 1,405 users.
-          </h2>
-          <p className="mt-2 text-muted-foreground">Here&apos;s what they are saying.</p>
-        </div>
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
+        <SectionHeader
+          eyebrow="Social proof"
+          title="Loved by 1,405 users."
+          titleMuted="Here's what they say."
+        />
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 md:mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t) => (
             <Card key={`${t.name}-${t.handle}`} className="bg-card">
               <CardContent className="p-6">

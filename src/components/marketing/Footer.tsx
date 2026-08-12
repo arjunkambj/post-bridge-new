@@ -1,30 +1,14 @@
-import { icons as simpleIcons } from "@iconify-json/simple-icons";
-import { Icon } from "@iconify/react/offline";
+import { Icon } from "@iconify/react";
 import { Separator } from "@/components/ui/separator";
 import Logo from "@/components/layout/Logo";
 
 type FooterLink = { label: string; href: string };
 
-/**
- * Resolve a Simple Icons brand mark to icon data at build time. Only the six
- * icons below reach the client — `@iconify/react/offline` never calls the
- * Iconify API, so nothing is fetched at runtime.
- */
-function brandIcon(name: string) {
-  const icon = simpleIcons.icons[name];
-  if (!icon) throw new Error(`Unknown Simple Icons brand mark: ${name}`);
-  return {
-    ...icon,
-    width: simpleIcons.width ?? 24,
-    height: simpleIcons.height ?? 24,
-  };
-}
-
 const socials = [
-  { label: "Twitter/X", href: "#", icon: brandIcon("x") },
-  { label: "Instagram", href: "#", icon: brandIcon("instagram") },
-  { label: "TikTok", href: "#", icon: brandIcon("tiktok") },
-  { label: "YouTube", href: "#", icon: brandIcon("youtube") },
+  { label: "Twitter/X", href: "#", icon: "simple-icons:x" },
+  { label: "Instagram", href: "#", icon: "simple-icons:instagram" },
+  { label: "TikTok", href: "#", icon: "simple-icons:tiktok" },
+  { label: "YouTube", href: "#", icon: "simple-icons:youtube" },
 ];
 
 const legal: FooterLink[] = [
@@ -95,8 +79,8 @@ const sections: { title: string; links: FooterLink[] }[] = [
 
 export default function Footer() {
   return (
-    <footer className="bg-background">
-      <div className="mx-auto max-w-6xl px-6 pt-16 pb-10">
+    <footer className="border-t bg-background">
+      <div className="mx-auto max-w-7xl px-6 pt-16 md:pt-20 lg:pt-24 xl:pt-28 2xl:pt-32 pb-10">
         {/* Row 1 — about + social */}
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-md">
@@ -110,16 +94,16 @@ export default function Footer() {
             <h3 className="font-sans text-[0.8125rem] leading-5 font-semibold tracking-[-0.005em] text-foreground">
               Follow along
             </h3>
-            <ul className="-mx-2 mt-4 flex flex-wrap items-center gap-1 md:justify-end">
+            <ul className="-mx-1 mt-4 flex flex-wrap items-center gap-2 md:justify-end">
               {socials.map((social) => (
                 <li key={social.label}>
                   <a
                     href={social.href}
                     aria-label={social.label}
                     title={social.label}
-                    className="flex items-center justify-center rounded-sm p-2 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:outline-none"
+                    className="flex items-center justify-center rounded-full p-2 text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:outline-none"
                   >
-                    <Icon icon={social.icon} className="size-[1.125rem]" />
+                    <Icon icon={social.icon} width={18} />
                   </a>
                 </li>
               ))}
@@ -130,7 +114,7 @@ export default function Footer() {
         {/* Row 2 — legacy footer grid, exact legacy sections */}
         <nav
           aria-label="Footer"
-          className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:grid-cols-[repeat(4,max-content)] lg:justify-between"
+          className="mt-14 grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:grid-cols-[repeat(4,max-content)] lg:justify-between lg:gap-x-12"
         >
           {sections.map((section) => (
             <div key={section.title}>
@@ -142,7 +126,7 @@ export default function Footer() {
                   <li key={link.label} className="pb-2.5 break-inside-avoid">
                     <a
                       href={link.href}
-                      className="inline-block rounded-sm text-sm leading-5 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="inline-block rounded-sm text-[13px] leading-5 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                       {link.label}
                     </a>
@@ -153,7 +137,7 @@ export default function Footer() {
           ))}
         </nav>
 
-        <Separator className="mt-14 mb-8" />
+        <Separator className="mt-14 mb-8 opacity-50" />
 
         {/* Row 3 — legal + copyright */}
         <div className="flex flex-col gap-4 text-xs leading-5 tracking-[0.01em] text-muted-foreground md:flex-row-reverse md:items-center md:justify-between">

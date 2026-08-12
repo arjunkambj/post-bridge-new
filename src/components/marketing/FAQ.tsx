@@ -1,5 +1,10 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Badge } from "@/components/ui/badge";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import SectionHeader from "./SectionHeader";
 
 const faqs = [
   {
@@ -13,10 +18,6 @@ const faqs = [
   {
     q: "How many social accounts can I connect?",
     a: "Depends on your plan, see the pricing section for more details. Creator 15, Growth 50, Pro unlimited. You will not find a more fair price anywhere else.",
-  },
-  {
-    q: "What is a social account?",
-    a: "Social accounts are accounts of supported social media platforms. For example: Connecting your instagram account = connecting 1 social account.",
   },
   {
     q: "Can I connect 2 accounts to the same platform?",
@@ -46,32 +47,41 @@ const faqs = [
     q: "Do I need to share my social media passwords with you?",
     a: "No, we never ask for or store your passwords directly. We use official authentication methods provided by each social platform, which means you log in securely through their official login pages. This is the same secure method used by all legitimate social media management tools.",
   },
-  {
-    q: "I have another question",
-    a: "Cool, contact us by email: support@post-bridge.com 👋",
-  },
 ];
 
 export default function FAQ() {
   return (
     <section id="faq">
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="mx-auto max-w-2xl">
-          <div className="text-center">
-            <Badge variant="secondary" className="rounded-full">FAQ</Badge>
-            <h2 className="font-heading mt-3 text-2xl font-semibold tracking-tight">Frequently asked questions</h2>
-            <p className="mt-2 text-sm text-muted-foreground">FAQ — Frequently Asked Questions</p>
-          </div>
+      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
+        <SectionHeader
+          align="left"
+          eyebrow="FAQ"
+          title="You have questions."
+          titleMuted="We have answers."
+        />
 
-          <Accordion className="mt-8">
-            {faqs.map((item) => (
-              <AccordionItem key={item.q} value={item.q}>
-                <AccordionTrigger className="text-left text-sm">{item.q}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed">{item.a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+        {/* Two columns of standalone cards; items-start keeps a card from
+            stretching when its neighbour is open. */}
+        <Accordion className="mt-10 md:mt-12 grid gap-3 overflow-visible rounded-none border-0 md:grid-cols-2 md:items-start">
+          {faqs.map((item) => (
+            <AccordionItem
+              key={item.q}
+              value={item.q}
+              className="rounded-2xl border-0 not-last:border-0 bg-secondary shadow-none ring-0 outline-none transition-colors data-open:bg-secondary"
+            >
+              <AccordionTrigger
+                indicator="plus"
+                className="cursor-pointer items-start p-5 text-left text-[0.9375rem] leading-6 font-medium tracking-[-0.01em] text-foreground hover:no-underline [&_svg]:mt-[1px]"
+              >
+                {item.q}
+              </AccordionTrigger>
+              <AccordionContent className="px-1 pb-5 text-[0.9375rem] leading-7 tracking-[-0.005em] text-pretty text-muted-foreground max-w-[62ch]">
+                {item.a}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+
       </div>
     </section>
   );

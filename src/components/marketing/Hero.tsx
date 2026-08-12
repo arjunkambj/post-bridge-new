@@ -15,7 +15,7 @@ import {
 export default function Hero() {
   return (
     <section className="overflow-hidden">
-      <div className="mx-auto max-w-6xl px-6 pt-10 pb-12 md:pt-16 md:pb-16">
+      <div className="mx-auto max-w-7xl px-6 pt-10 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20 xl:pt-20 xl:pb-20 2xl:pt-24 2xl:pb-24">
         {/* Eyebrow */}
         <div className="mx-auto max-w-3xl text-center">
           <Badge
@@ -28,9 +28,9 @@ export default function Hero() {
           </Badge>
 
           {/* Legacy headline */}
-          <h1 className="font-heading mt-6 text-4xl font-semibold tracking-tight text-foreground md:text-5xl lg:text-[52px] lg:leading-[1.05]">
+          <h1 className="font-heading mt-6 text-4xl leading-[1.06] font-medium tracking-[-0.035em] text-foreground md:text-5xl lg:text-[56px]">
             Post to all your social accounts
-            <span className="block font-normal text-muted-foreground">
+            <span className="block text-muted-foreground/70">
               from one dashboard
             </span>
           </h1>
