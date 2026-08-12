@@ -1,13 +1,24 @@
+"use client";
+
 import Logo from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 
 const links = [
-  { label: "Features", href: "#features" },
-  { label: "Integrations", href: "#integrations" },
   { label: "Pricing", href: "#pricing" },
+  { label: "Reviews", href: "#reviews" },
+  { label: "Integrations", href: "#integrations" },
   { label: "FAQ", href: "#faq" },
+  { label: "Tools", href: "#tools" },
+  { label: "API", href: "#api" },
 ];
 
 export default function Navbar() {
@@ -17,7 +28,7 @@ export default function Navbar() {
         <Logo href="#" />
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <a
               key={l.label}
@@ -32,28 +43,65 @@ export default function Navbar() {
         {/* Actions */}
         <div className="flex items-center gap-2">
           <Button
-            variant="ghost"
             size="sm"
-            className="hidden sm:inline-flex"
+            className="rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
           >
-            Sign in
-          </Button>
-          <Button size="sm" className="rounded-full">
-            Start free
+            Log in
             <HugeiconsIcon
               icon={ArrowRight01Icon}
               className="size-4"
               data-icon="inline-end"
             />
           </Button>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            className="md:hidden"
-            aria-label="Menu"
-          >
-            <HugeiconsIcon icon={Menu01Icon} className="size-4" />
-          </Button>
+          <Sheet>
+            <SheetTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  className="lg:hidden"
+                  aria-label="Menu"
+                >
+                  <HugeiconsIcon icon={Menu01Icon} className="size-4" />
+                </Button>
+              }
+            />
+            <SheetContent
+              side="right"
+              className="w-[300px] gap-0 p-0"
+              aria-label="Navigation menu"
+            >
+              <div className="flex h-16 items-center border-b px-6">
+                <Logo href="#" />
+                <SheetTitle className="sr-only">Navigation</SheetTitle>
+              </div>
+              <nav className="flex flex-col gap-1 p-6">
+                {links.map((l) => (
+                  <SheetClose
+                    key={l.label}
+                    render={
+                      <a
+                        href={l.href}
+                        className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                      >
+                        {l.label}
+                      </a>
+                    }
+                  />
+                ))}
+              </nav>
+              <div className="mt-auto border-t p-6">
+                <Button className="w-full rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5">
+                  Log in
+                  <HugeiconsIcon
+                    icon={ArrowRight01Icon}
+                    className="size-4"
+                    data-icon="inline-end"
+                  />
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>

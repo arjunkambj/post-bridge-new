@@ -262,7 +262,7 @@ export default function Pricing() {
   const [cycle, setCycle] = useState<Cycle>("monthly");
 
   return (
-    <section id="pricing">
+    <section id="pricing" className="scroll-mt-16">
       <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
         <SectionHeader
           eyebrow="Pricing"
@@ -276,7 +276,7 @@ export default function Pricing() {
               type="button"
               onClick={() => setCycle("monthly")}
               className={cn(
-                "text-sm font-medium tracking-[0.005em] transition-colors",
+                "text-base font-medium tracking-[0.005em] transition-colors",
                 cycle === "monthly" ? "text-foreground" : "text-muted-foreground"
               )}
             >
@@ -293,7 +293,7 @@ export default function Pricing() {
               type="button"
               onClick={() => setCycle("yearly")}
               className={cn(
-                "flex items-center gap-2 text-sm font-medium tracking-[0.005em] transition-colors",
+                "flex items-center gap-2 text-base font-medium tracking-[0.005em] transition-colors",
                 cycle === "yearly" ? "text-foreground" : "text-muted-foreground"
               )}
             >

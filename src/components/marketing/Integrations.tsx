@@ -11,7 +11,6 @@ import {
   YoutubeIcon,
   Globe02Icon,
   ArrowRight01Icon,
-  CheckmarkCircle02Icon,
   ZapIcon,
 } from "@hugeicons/core-free-icons";
 import SectionHeader from "./SectionHeader";
@@ -31,7 +30,7 @@ const platforms = [
 
 export default function Integrations() {
   return (
-    <section id="platforms">
+    <section id="integrations" className="scroll-mt-16">
       <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeader
@@ -81,8 +80,8 @@ export default function Integrations() {
           </Card>
         </div>
 
-        {/* Developer API — legacy */}
-        <Card className="mt-8 bg-card">
+        {/* Developer API */}
+        <Card id="api" className="mt-8 scroll-mt-16 bg-card">
           <CardContent className="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8">
             <div className="max-w-xl">
               <Badge variant="secondary" className="rounded-full">
@@ -108,35 +107,6 @@ export default function Integrations() {
           </CardContent>
         </Card>
 
-        <div className="mt-8 grid gap-3 md:grid-cols-3">
-          <Card>
-            <CardContent className="p-5">
-              <p className="inline-flex items-center gap-1.5 text-sm font-medium">
-                <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 text-primary" />
-                Bulk scheduling
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">Upload CSV or drag weeks of content onto the calendar.</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-5">
-              <p className="inline-flex items-center gap-1.5 text-sm font-medium">
-                <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 text-primary" />
-                Per-platform previews
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">See exactly how captions & media look before you publish.</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardContent className="p-5">
-              <p className="inline-flex items-center gap-1.5 text-sm font-medium">
-                <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 text-primary" />
-                MCP • AI agents
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">OpenClaw, Hermes, Cursor — manage posts via AI.</p>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </section>
   );

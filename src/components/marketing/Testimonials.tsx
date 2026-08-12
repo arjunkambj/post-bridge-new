@@ -156,7 +156,7 @@ function Stars() {
 
 export default function Testimonials() {
   return (
-    <section>
+    <section id="reviews" className="scroll-mt-16">
       <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
         <SectionHeader
           eyebrow="Social proof"

@@ -1,127 +1,132 @@
 "use client";
 
+import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
-  PlayIcon,
-  CheckmarkCircle02Icon,
-  StarIcon,
 } from "@hugeicons/core-free-icons";
+
+const platforms = [
+  { label: "X", icon: "simple-icons:x", color: "#000000" },
+  { label: "Instagram", icon: "simple-icons:instagram", color: "#E4405F" },
+  { label: "LinkedIn", icon: "simple-icons:linkedin", color: "#0A66C2" },
+  { label: "Facebook", icon: "simple-icons:facebook", color: "#1877F2" },
+  { label: "TikTok", icon: "simple-icons:tiktok", color: "#000000" },
+  { label: "YouTube", icon: "simple-icons:youtube", color: "#FF0000" },
+  { label: "Bluesky", icon: "simple-icons:bluesky", color: "#1185FE" },
+  { label: "Threads", icon: "simple-icons:threads", color: "#000000" },
+  { label: "Pinterest", icon: "simple-icons:pinterest", color: "#E60023" },
+  { label: "Google Business", icon: "simple-icons:google", color: "#4285F4" },
+];
 
 export default function Hero() {
   return (
     <section className="overflow-hidden">
-      <div className="mx-auto max-w-7xl px-6 pt-10 pb-12 md:pt-16 md:pb-16 lg:pt-20 lg:pb-20 xl:pt-20 xl:pb-20 2xl:pt-24 2xl:pb-24">
-        {/* Eyebrow */}
-        <div className="mx-auto max-w-3xl text-center">
-          <Badge
-            variant="secondary"
-            className="gap-1.5 rounded-full px-3 py-1"
-          >
-            <span className="size-2 rounded-full bg-primary animate-pulse" />
-            Used by 1,405 happy customers
-            <HugeiconsIcon icon={StarIcon} className="size-3" />
-          </Badge>
-
-          {/* Legacy headline */}
-          <h1 className="font-heading mt-6 text-4xl leading-[1.06] font-medium tracking-[-0.035em] text-foreground md:text-5xl lg:text-[56px]">
-            Post to all your social accounts
-            <span className="block text-muted-foreground/70">
-              from one dashboard
-            </span>
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            easy to use, fairly priced, with human support from{" "}
-            <a href="#founder-story" className="font-medium text-foreground underline underline-offset-4">jack</a>.
-          </p>
-
-          {/* Platform icons row — legacy uses 10 icons */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-            {["X", "IG", "LI", "FB", "TT", "YT", "BS", "TH", "PI", "GB"].map((p) => (
+      <div className="mx-auto max-w-7xl px-6 pt-16 pb-14 md:pt-[90px] md:pb-18 lg:pt-[102px] lg:pb-20 xl:pt-[115px] xl:pb-24 2xl:pt-32 2xl:pb-28">
+        <div className="mx-auto max-w-6xl text-center">
+          {/* Platform icons — flat, no card/border, like legacy header strip */}
+          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+            {platforms.map((p) => (
               <span
-                key={p}
-                className="flex size-8 items-center justify-center rounded-xl border bg-muted text-[10px] font-semibold tracking-tight text-muted-foreground"
+                key={p.label}
+                aria-label={p.label}
+                title={p.label}
+                className="inline-flex cursor-pointer items-center justify-center opacity-90 transition-all duration-200 hover:scale-110 hover:opacity-100"
               >
-                {p}
+                <Icon icon={p.icon} width={24} height={24} style={{ color: p.color }} />
               </span>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button size="lg" className="w-full sm:w-auto rounded-full px-8">
+          {/* Headline — larger, more breathing room */}
+          <h1 className="font-heading mt-4 text-[2.6rem] leading-[0.96] font-semibold tracking-[-0.04em] text-foreground md:mt-5 md:text-[3.5rem] lg:text-[4.25rem] xl:text-[4.5rem]">
+            Post to all your social
+            <span className="block whitespace-nowrap">
+              <span className="text-foreground">accounts</span>{" "}
+              <span className="font-normal text-muted-foreground">from one dashboard</span>
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-4 flex flex-wrap items-center justify-center gap-1.5 text-[1.0625rem] leading-relaxed text-muted-foreground md:mt-5 md:text-[1.2rem]">
+            <span>easy to use, fairly priced, with human support from</span>
+            <a
+              href="#founder-story"
+              className="inline-flex items-center gap-2 font-medium text-foreground underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground"
+            >
+              jack
+              <Avatar className="size-7 border border-border shadow-sm">
+                <AvatarImage src="/jack-avatar.jpg" alt="Jack" />
+                <AvatarFallback className="text-[10px]">JF</AvatarFallback>
+              </Avatar>
+            </a>
+            <span className="text-muted-foreground">.</span>
+          </p>
+
+          <div className="mt-10 flex justify-center md:mt-12">
+            <Button size="lg" className="w-full sm:w-auto rounded-full px-8 has-[svg]:gap-2 text-[15px]">
               Try it for free
               <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
             </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="w-full sm:w-auto rounded-full px-8"
-              onClick={() =>
-                window.open(
-                  "https://www.youtube.com/watch?v=FR5e4r_QYfA",
-                  "_blank"
-                )
-              }
-            >
-              <HugeiconsIcon icon={PlayIcon} data-icon="inline-start" />
-              Watch demo
-            </Button>
           </div>
 
-          <p className="mt-3 text-xs text-muted-foreground">
+          <p className="mt-5 text-xs leading-5 text-muted-foreground">
             posting with an AI agent?{" "}
-            <a href="#" className="font-medium text-foreground underline underline-offset-4">
+            <a href="#" className="font-medium text-foreground underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground">
               click here →
             </a>
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 text-primary" />
-              No credit card required
-            </span>
-            <span className="hidden h-4 w-px bg-border sm:block" />
-            <span className="inline-flex items-center gap-1.5">
-              <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 text-primary" />
-              Cancel anytime
-            </span>
-            <span className="hidden h-4 w-px bg-border sm:block" />
-            <span className="inline-flex items-center gap-1.5">
-              <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 text-primary" />
-              7-day refund
-            </span>
+          {/* Agent icons — flat Iconify, like the old hero's row */}
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5 text-muted-foreground">
+            {[
+              { icon: "simple-icons:openai", color: "#412991", label: "OpenAI" },
+              { icon: "devicon:cursor", color: "#000000", label: "Cursor" },
+              { icon: "simple-icons:claude", color: "#D97706", label: "Muse" },
+              { icon: "simple-icons:replicate", color: "#000000", label: "Replicate" },
+              { icon: "simple-icons:anthropic", color: "#191919", label: "Anthropic" },
+            ].map((a) => (
+              <span key={a.label} title={a.label} className="inline-flex cursor-pointer items-center justify-center opacity-80 transition-all duration-200 hover:scale-110 hover:opacity-100">
+                <Icon icon={a.icon} width={16} height={16} style={{ color: a.color }} />
+              </span>
+            ))}
           </div>
 
-          {/* Avatar stack social proof */}
-          <div className="mt-6 flex items-center justify-center gap-3">
+          {/* Avatar stack — restored (you asked earlier to remove eyebrow, but this bottom stack is the old hero's social proof) */}
+          <div className="mt-8 flex items-center justify-center gap-3">
             <div className="flex -space-x-2">
-              <Avatar size="sm" className="size-8 border-2 border-background">
+              <Avatar className="size-8 border-2 border-background">
+                <AvatarImage src="/avatars/a1.jpg" alt="Customer" />
                 <AvatarFallback className="text-xs">AK</AvatarFallback>
               </Avatar>
-              <Avatar size="sm" className="size-8 border-2 border-background">
+              <Avatar className="size-8 border-2 border-background">
+                <AvatarImage src="/avatars/a2.jpg" alt="Customer" />
                 <AvatarFallback className="text-xs">ND</AvatarFallback>
               </Avatar>
-              <Avatar size="sm" className="size-8 border-2 border-background">
+              <Avatar className="size-8 border-2 border-background">
+                <AvatarImage src="/avatars/a3.jpg" alt="Customer" />
                 <AvatarFallback className="text-xs">AB</AvatarFallback>
               </Avatar>
-              <Avatar size="sm" className="size-8 border-2 border-background">
+              <Avatar className="size-8 border-2 border-background">
+                <AvatarImage src="/avatars/a4.jpg" alt="Customer" />
                 <AvatarFallback className="text-xs">FE</AvatarFallback>
               </Avatar>
-              <Avatar size="sm" className="size-8 border-2 border-background">
+              <Avatar className="size-8 border-2 border-background">
+                <AvatarImage src="/avatars/a5.jpg" alt="Customer" />
                 <AvatarFallback className="text-xs">+1k</AvatarFallback>
               </Avatar>
             </div>
-            <span className="text-sm font-medium">Used by 1,405 happy customers</span>
+            <span className="text-sm font-medium text-foreground">
+              Used by <span className="font-semibold">1,773</span> <span className="font-normal text-muted-foreground">happy customers</span>
+            </span>
           </div>
+
         </div>
 
         {/* Video mockup — replaces dashboard preview */}
-        <div className="relative mx-auto mt-10 max-w-5xl md:mt-14">
+        <div className="relative mx-auto mt-14 max-w-5xl md:mt-20">
           <div className="absolute inset-0 -z-10 rounded-[32px] bg-muted/60 blur-2xl" />
           <Card className="overflow-hidden rounded-[24px] border bg-card p-2 shadow-xl md:p-3 md:rounded-[32px]">
             <CardContent className="p-0">
@@ -167,25 +172,27 @@ export default function Hero() {
           </Card>
         </div>
 
-        {/* Featured on — legacy social proof */}
-        <div className="mx-auto mt-10 max-w-5xl">
+        {/* Featured on — muted brand logotypes, no cards */}
+        <div className="mx-auto mt-14 max-w-5xl md:mt-16">
           <p className="text-center text-xs font-medium tracking-widest text-muted-foreground uppercase">
             Featured on
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[
-              "Starter Story",
-              "Tiny Launch",
-              "Product Hunt",
-              "X (Twitter)",
-            ].map((label) => (
-              <div
-                key={label}
-                className="flex items-center justify-center rounded-xl border bg-card px-4 py-3 text-sm font-medium text-muted-foreground"
-              >
-                {label}
-              </div>
-            ))}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 sm:gap-8 md:gap-12 lg:gap-16 opacity-60 grayscale">
+            <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground">
+              <span className="flex size-6 items-center justify-center rounded-full bg-foreground text-[11px] font-bold text-background">S</span>
+              Starter Story
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold tracking-tight text-foreground">
+              <Icon icon="simple-icons:rocket" width={16} height={16} />
+              TinyLaunch
+            </span>
+            <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground">
+              <span className="flex size-6 items-center justify-center rounded-full bg-foreground text-[11px] font-bold text-background">P</span>
+              Product Hunt
+            </span>
+            <span className="inline-flex items-center justify-center" title="X">
+              <Icon icon="simple-icons:x" width={22} height={22} style={{ color: "#000" }} />
+            </span>
           </div>
         </div>
       </div>
