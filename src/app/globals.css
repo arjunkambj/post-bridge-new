@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sf-pro);
-    --font-sans: var(--font-sf-pro);
+    /* Two font classes: `font-heading` (Urbanist) and `font-sans` (Inter, default). */
+    --font-heading: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,78 +49,82 @@
 }
 
 :root {
-    /* SF Pro — Apple system font stack */
-    --font-sf-pro: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-      "SF Pro Text", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif,
-      "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco,
-      Consolas, "Liberation Mono", "Courier New", monospace;
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    /* Brand green from the legacy post-bridge site
+       (daisyUI emerald primary: oklch(0.7666 0.1354 153.45)).
+       Hue 153.45 is kept exactly. Lightness is taken down to 0.54 so that
+       white button text clears WCAG AA (4.76:1); the legacy shade only
+       reaches 2.3:1 against white, which is why it used dark text.
+       The brighter legacy green survives as chart-3 / dark-mode ring. */
+    --brand-hue: 153.45;
+
+    /* Neutrals: Tailwind zinc (hue 286.32). Page sits between white and
+       zinc-50 so white cards and popovers lift off it. */
+    --background: oklch(0.989 0.002 286.32);
+    --foreground: oklch(0.141 0.005 285.823); /* zinc-950 */
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.141 0.005 285.823);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.141 0.005 285.823);
+    --primary: oklch(0.54 0.13 153.45);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.967 0.001 286.375); /* zinc-100 */
+    --secondary-foreground: oklch(0.21 0.006 285.885); /* zinc-900 */
+    --muted: oklch(0.967 0.001 286.375);
+    --muted-foreground: oklch(0.552 0.016 285.938); /* zinc-500 */
+    --accent: oklch(0.967 0.001 286.375);
+    --accent-foreground: oklch(0.21 0.006 285.885);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    --border: oklch(0.92 0.004 286.32); /* zinc-200 */
+    --input: oklch(0.92 0.004 286.32);
+    --ring: oklch(0.54 0.13 153.45);
+    --chart-1: oklch(0.54 0.13 153.45);
+    --chart-2: oklch(0.66 0.15 154.5);
+    --chart-3: oklch(0.767 0.135 153.45); /* legacy brand green */
+    --chart-4: oklch(0.705 0.015 286.067); /* zinc-400 */
+    --chart-5: oklch(0.442 0.017 285.786); /* zinc-600 */
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar: oklch(0.976 0.002 286.32);
+    --sidebar-foreground: oklch(0.141 0.005 285.823);
+    --sidebar-primary: oklch(0.54 0.13 153.45);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.945 0.003 286.32);
+    --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+    --sidebar-border: oklch(0.92 0.004 286.32);
+    --sidebar-ring: oklch(0.54 0.13 153.45);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: oklch(0.141 0.005 285.823); /* zinc-950 */
+    --foreground: oklch(0.985 0.001 286.375); /* zinc-50 */
+    --card: oklch(0.21 0.006 285.885); /* zinc-900 */
+    --card-foreground: oklch(0.985 0.001 286.375);
+    --popover: oklch(0.21 0.006 285.885);
+    --popover-foreground: oklch(0.985 0.001 286.375);
+    --primary: oklch(0.54 0.13 153.45);
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.274 0.006 286.033); /* zinc-800 */
+    --secondary-foreground: oklch(0.985 0.001 286.375);
+    --muted: oklch(0.274 0.006 286.033);
+    --muted-foreground: oklch(0.705 0.015 286.067); /* zinc-400 */
+    --accent: oklch(0.274 0.006 286.033);
+    --accent-foreground: oklch(0.985 0.001 286.375);
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --ring: oklch(0.54 0.13 153.45);
+    --chart-1: oklch(0.66 0.15 154.5);
+    --chart-2: oklch(0.767 0.135 153.45);
+    --chart-3: oklch(0.855 0.096 152.5);
+    --chart-4: oklch(0.552 0.016 285.938); /* zinc-500 */
+    --chart-5: oklch(0.37 0.013 285.805); /* zinc-700 */
+    --sidebar: oklch(0.21 0.006 285.885);
+    --sidebar-foreground: oklch(0.985 0.001 286.375);
+    --sidebar-primary: oklch(0.54 0.13 153.45);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.274 0.006 286.033);
+    --sidebar-accent-foreground: oklch(0.985 0.001 286.375);
     --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar-ring: oklch(0.54 0.13 153.45);
 }
 
 @layer base {

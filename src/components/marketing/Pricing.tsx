@@ -98,14 +98,14 @@ const tiers = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="border-b bg-background">
+    <section id="pricing">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <Badge variant="secondary" className="rounded-full">
             <HugeiconsIcon icon={StarIcon} className="size-3" />
             Pricing
           </Badge>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="font-heading mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Get more views, with less effort.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">

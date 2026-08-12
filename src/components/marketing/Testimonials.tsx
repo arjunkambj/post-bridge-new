@@ -155,11 +155,11 @@ function Stars() {
 
 export default function Testimonials() {
   return (
-    <section className="border-b bg-muted/30">
+    <section>
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <div className="mx-auto max-w-2xl text-center">
           <Badge variant="secondary" className="rounded-full">Social proof</Badge>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="font-heading mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
             post bridge is loved by 1,405 users.
           </h2>
           <p className="mt-2 text-muted-foreground">Here&apos;s what they are saying.</p>

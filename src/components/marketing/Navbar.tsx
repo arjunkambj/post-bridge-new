@@ -1,11 +1,7 @@
+import Logo from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowRight01Icon,
-  ZapIcon,
-  Menu01Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowRight01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 
 const links = [
   { label: "Features", href: "#features" },
@@ -16,20 +12,9 @@ const links = [
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <HugeiconsIcon icon={ZapIcon} className="size-4" />
-          </span>
-          <span className="text-sm font-semibold tracking-tight">
-            Post Bridge
-          </span>
-          <Badge variant="secondary" className="hidden sm:inline-flex">
-            Beta
-          </Badge>
-        </a>
+        <Logo href="#" />
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-1 md:flex">

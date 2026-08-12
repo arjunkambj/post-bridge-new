@@ -12,12 +12,12 @@ import { Button } from "@/components/ui/button";
 
 function ReadyCTA() {
   return (
-    <section className="border-b bg-muted/30">
+    <section>
       <div className="mx-auto max-w-6xl px-6 py-16">
         <Card className="bg-card">
           <CardContent className="flex flex-col items-center gap-6 p-8 text-center md:flex-row md:justify-between md:text-left">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight">Ready to get started?</h2>
+              <h2 className="font-heading text-2xl font-semibold tracking-tight">Ready to get started?</h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
                 Join thousands of busy founders who save hours every week with post bridge. Start your free trial today.
               </p>

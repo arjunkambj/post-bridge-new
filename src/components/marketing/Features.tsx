@@ -48,14 +48,14 @@ const blocks = [
 
 export default function Features() {
   return (
-    <section id="features" className="border-b bg-background">
+    <section id="features">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         {/* Intro — legacy social proof fallback kept for SEO */}
         <div className="mx-auto max-w-2xl text-center">
           <Badge variant="secondary" className="rounded-full">
             Why Post Bridge
           </Badge>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="font-heading mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
             Posting shouldn&apos;t take an hour
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -74,7 +74,7 @@ export default function Features() {
                 <p className="text-xs font-semibold tracking-widest text-muted-foreground">
                   {b.eyebrow}
                 </p>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+                <h3 className="font-heading mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
                   {b.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">

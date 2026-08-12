@@ -30,14 +30,14 @@ const platforms = [
 
 export default function Integrations() {
   return (
-    <section id="platforms" className="border-b bg-muted/30">
+    <section id="platforms">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <Badge variant="secondary" className="rounded-full">
               Supported Platforms
             </Badge>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
+            <h2 className="font-heading mt-4 text-3xl font-semibold tracking-tight md:text-4xl">
               These are all the platforms
               <span className="block text-muted-foreground">
                 you can post to from within post bridge
@@ -93,7 +93,7 @@ export default function Integrations() {
               <Badge variant="secondary" className="rounded-full">
                 Developer API
               </Badge>
-              <h3 className="mt-3 text-lg font-semibold tracking-tight">Build with post bridge</h3>
+              <h3 className="font-heading mt-3 text-lg font-semibold tracking-tight">Build with post bridge</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Integrate multi-platform posting into your apps and workflows, or use MCP to manage posts directly from AI assistants like Claude. Perfect for agencies, custom tools, and automation.
               </p>

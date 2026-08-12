@@ -2,7 +2,7 @@ const logos = ["Starter Story", "Tiny Launch", "Product Hunt", "X (Twitter)"];
 
 export default function BrandLogos() {
   return (
-    <section className="border-b bg-muted/30">
+    <section>
       <div className="mx-auto max-w-6xl px-6 py-8 md:py-10">
         <p className="text-center text-xs font-medium tracking-widest text-muted-foreground uppercase">
           Featured on • Used by 1,405 happy customers

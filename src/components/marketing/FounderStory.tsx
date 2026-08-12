@@ -7,7 +7,7 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 export default function FounderStory() {
   return (
-    <section id="founder-story" className="border-b bg-background">
+    <section id="founder-story">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <div className="grid gap-8 md:grid-cols-[320px_1fr] md:gap-12 items-start">
           <Card className="overflow-hidden bg-muted/40 p-3">
@@ -32,7 +32,7 @@ export default function FounderStory() {
               Heyo! it&apos;s jack
             </Badge>
             <p className="mt-2 text-xs text-muted-foreground">(the guy who made post bridge)</p>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">
+            <h2 className="font-heading mt-4 text-2xl font-semibold tracking-tight md:text-3xl">
               I was spending over 1 hour every single day posting the same content
             </h2>
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground md:text-base">

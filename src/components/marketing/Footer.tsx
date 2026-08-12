@@ -1,18 +1,11 @@
 import { Separator } from "@/components/ui/separator";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ZapIcon } from "@hugeicons/core-free-icons";
+import Logo from "@/components/layout/Logo";
 
 export default function Footer() {
   return (
-    <footer className="bg-background">
+    <footer>
       <div className="mx-auto max-w-6xl px-6 py-12">
-        {/* Brand + tagline — legacy copy */}
-        <div className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <HugeiconsIcon icon={ZapIcon} className="size-4" />
-          </span>
-          <span className="text-sm font-semibold tracking-tight">post bridge</span>
-        </div>
+        <Logo />
         <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
           Post content to multiple social media platforms at the same time, all-in one place. Cross posting made easy.
         </p>

@@ -54,12 +54,12 @@ const faqs = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="border-b bg-background">
+    <section id="faq">
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="mx-auto max-w-2xl">
           <div className="text-center">
             <Badge variant="secondary" className="rounded-full">FAQ</Badge>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight">Frequently asked questions</h2>
+            <h2 className="font-heading mt-3 text-2xl font-semibold tracking-tight">Frequently asked questions</h2>
             <p className="mt-2 text-sm text-muted-foreground">FAQ — Frequently Asked Questions</p>
           </div>
 
