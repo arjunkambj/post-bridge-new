@@ -59,7 +59,8 @@ export default function Features() {
             Posting shouldn&apos;t take an hour
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-            Same core features as Buffer & Hootsuite — 1/10th the price, actually simple to use.
+            Same core features as Buffer & Hootsuite — 1/10th the price,
+            actually simple to use.
           </p>
         </div>
 
@@ -83,7 +84,10 @@ export default function Features() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button size="sm" className="rounded-full">
                     {b.ctaPrimary}
-                    <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
+                    <HugeiconsIcon
+                      icon={ArrowRight01Icon}
+                      data-icon="inline-end"
+                    />
                   </Button>
                   <Button variant="outline" size="sm" className="rounded-full">
                     {b.ctaSecondary}
@@ -91,11 +95,17 @@ export default function Features() {
                 </div>
                 <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1">
-                    <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-3.5 text-primary" />
+                    <HugeiconsIcon
+                      icon={CheckmarkCircle02Icon}
+                      className="size-3.5 text-primary"
+                    />
                     No passwords stored
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1">
-                    <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-3.5 text-primary" />
+                    <HugeiconsIcon
+                      icon={CheckmarkCircle02Icon}
+                      className="size-3.5 text-primary"
+                    />
                     OAuth only
                   </span>
                 </div>
@@ -131,10 +141,14 @@ export default function Features() {
                         </span>
                         <p className="text-sm font-medium">Legacy demo video</p>
                         <p className="max-w-xs text-xs text-muted-foreground">
-                          Your browser doesn&apos;t support this video. Preview of {b.eyebrow.toLowerCase()} workflow.
+                          Your browser doesn&apos;t support this video. Preview
+                          of {b.eyebrow.toLowerCase()} workflow.
                         </p>
                         <Badge variant="secondary" className="rounded-full">
-                          <HugeiconsIcon icon={Calendar03Icon} className="size-3" />
+                          <HugeiconsIcon
+                            icon={Calendar03Icon}
+                            className="size-3"
+                          />
                           post-bridge.com {b.eyebrow.toLowerCase()}
                         </Badge>
                       </div>
@@ -143,7 +157,10 @@ export default function Features() {
                   <div className="flex items-center justify-between px-2 pt-3 text-xs text-muted-foreground">
                     <span className="inline-flex gap-1">
                       {["X", "IG", "LI", "FB"].map((p) => (
-                        <span key={p} className="rounded-full border bg-card px-2 py-0.5 text-[10px] font-medium">
+                        <span
+                          key={p}
+                          className="rounded-full border bg-card px-2 py-0.5 text-[10px] font-medium"
+                        >
                           {p}
                         </span>
                       ))}

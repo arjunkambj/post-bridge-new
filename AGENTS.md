@@ -7,3 +7,18 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Commands
+
+- `bun run dev` - run the development task
+- `bun run build` - build the project
+- `bun run lint` - run the lint task
+- `bun run format` - run the format task
+
+## Code Map
+
+- `src` - application source
+
+## Conventions
+
+- Use ESM `import`/`export` syntax with `@/` path alias.

@@ -14,15 +14,15 @@ function ReadyCTA() {
   return (
     <section>
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <Card className="bg-card">
-          <CardContent className="flex flex-col items-center gap-6 p-8 text-center md:flex-row md:justify-between md:text-left">
-            <div>
-              <h2 className="font-heading text-2xl font-semibold tracking-tight">Ready to get started?</h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                Join thousands of busy founders who save hours every week with post bridge. Start your free trial today.
-              </p>
-            </div>
-            <Button size="lg" className="rounded-full px-8 shrink-0">
+        <Card className="overflow-hidden rounded-3xl border-0 bg-gradient-to-br from-muted via-background to-primary/10 shadow-none">
+          <CardContent className="flex flex-col items-center px-6 py-14 text-center md:px-16 md:py-20">
+            <h2 className="font-heading text-3xl font-bold tracking-[-0.02em] md:text-5xl md:text-balance">
+              Ready to get <span className="text-primary">started</span>?
+            </h2>
+            <p className="mx-auto mt-4 max-w-lg text-[0.9375rem] leading-7 text-pretty text-muted-foreground md:text-base">
+              Join thousands of busy founders who save hours every week with post bridge. Start your free trial today.
+            </p>
+            <Button size="lg" className="mt-8 rounded-full px-10">
               Try for free
             </Button>
           </CardContent>
