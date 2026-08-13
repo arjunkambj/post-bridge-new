@@ -136,6 +136,21 @@
     --sidebar-ring: oklch(0.54 0.13 153.45);
 }
 
+/* Lenis recommended CSS — prevents double scroll-bars and conflicts with native smooth */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -150,4 +165,8 @@
     @apply font-sans;
     scroll-behavior: smooth;
     }
+  /* When Lenis is active it forces auto above; this keeps smooth for reduced-motion fallback */
+  html.lenis {
+    scroll-behavior: auto;
+  }
 }
