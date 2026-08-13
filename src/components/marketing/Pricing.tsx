@@ -5,6 +5,8 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
+import Reveal from "@/components/motion/Reveal";
+import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
@@ -146,7 +148,7 @@ function PriceCard({ tier, cycle }: { tier: Tier; cycle: Cycle }) {
   const billed = `Billed as $${tier.price.yearly.toLocaleString("en-US")}/year`;
 
   return (
-    <div className="flex h-full flex-col rounded-[1.75rem] border border-transparent bg-secondary p-6 transition-colors duration-200 hover:border-primary/20 hover:shadow-sm md:p-7">
+    <div className="flex h-full flex-col rounded-card border border-transparent bg-secondary p-6 transition-colors duration-200 hover:border-primary/20 hover:shadow-sm md:p-7">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-[1.0625rem] leading-6 font-semibold tracking-[-0.015em] text-foreground">
           {tier.name}
@@ -250,9 +252,11 @@ function PriceCard({ tier, cycle }: { tier: Tier; cycle: Cycle }) {
 
 function PriceGrid({ cycle }: { cycle: Cycle }) {
   return (
-    <div className="grid items-stretch gap-4 md:grid-cols-3 md:gap-5 lg:gap-6">
-      {tiers.map((tier) => (
-        <PriceCard key={tier.name} tier={tier} cycle={cycle} />
+    <div className="grid items-stretch gap-3 md:grid-cols-3 md:gap-4 lg:gap-5">
+      {tiers.map((tier, idx) => (
+        <Reveal key={tier.name} delay={idx * 0.07} className="h-full">
+          <PriceCard tier={tier} cycle={cycle} />
+        </Reveal>
       ))}
     </div>
   );
@@ -262,15 +266,15 @@ export default function Pricing() {
   const [cycle, setCycle] = useState<Cycle>("monthly");
 
   return (
-    <section id="pricing" className="scroll-mt-16">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
+    <Section id="pricing">
+      <div>
         <SectionHeader
           eyebrow="Pricing"
           title="Get more views,"
           titleMuted="with less effort."
         />
 
-        <div className="mt-10 md:mt-12 flex flex-col items-center gap-8 md:gap-10">
+        <div className="mt-10 flex flex-col items-center gap-8 md:mt-12 md:gap-10">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -334,8 +338,7 @@ export default function Pricing() {
             ))}
           </ul>
         </div>
-
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,26 +1,13 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import Reveal from "@/components/motion/Reveal";
+import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ZapIcon,
-  Calendar03Icon,
-  LayoutGridIcon,
-  PlayIcon,
-  ArrowRight01Icon,
-  CheckmarkCircle02Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
 const blocks = [
-  {
-    eyebrow: "Cross-posting",
-    title: "Post to all platforms instantly",
-    desc: "Publish everywhere in 30 seconds, not 30 minutes. Manage all your personal and brand accounts without switching back and forth. Connect your social media accounts and publish your content across all platforms with a single click — no learning curve required.",
-    ctaPrimary: "Start posting",
-    ctaSecondary: "View platforms",
-    anchor: "#platforms",
-  },
   {
     eyebrow: "Scheduling",
     title: "Schedule posts effortlessly",
@@ -28,6 +15,9 @@ const blocks = [
     ctaPrimary: "Start scheduling",
     ctaSecondary: "View demo",
     anchor: "#demo",
+    // Each block gets its own painting so the three panels never repeat.
+    image: "/features/scheduling.png",
+    imagePosition: "object-center",
   },
   {
     eyebrow: "Content management",
@@ -36,6 +26,8 @@ const blocks = [
     ctaPrimary: "Get started",
     ctaSecondary: "See pricing",
     anchor: "#pricing",
+    image: "/features/content.png",
+    imagePosition: "object-left",
   },
   {
     eyebrow: "Content studio",
@@ -44,154 +36,87 @@ const blocks = [
     ctaPrimary: "Try studio",
     ctaSecondary: "View Examples",
     anchor: "#",
+    image: "/features/studio-blooms.png",
+    imagePosition: "object-bottom",
   },
 ];
 
 export default function Features() {
   return (
-    <section id="features">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
-        {/* Intro — legacy social proof fallback kept for SEO */}
-        <SectionHeader
-          eyebrow="Why post bridge"
-          title="Posting shouldn't take an hour."
-          titleMuted="With us it takes 30 seconds."
-          description="Same core features as Buffer & Hootsuite — 1/10th the price, actually simple to use."
-        />
+    <Section id="features">
+      {/* Intro — legacy social proof fallback kept for SEO */}
+      <SectionHeader
+        eyebrow="Why post bridge"
+        title="Posting shouldn't take an hour."
+        titleMuted="With us it takes 30 seconds."
+      />
 
-        <div className="mt-10 md:mt-12 space-y-16">
-          {blocks.map((b, idx) => (
-            <div
-              key={b.title}
-              className="grid items-center gap-8 md:grid-cols-2 md:gap-12"
-            >
-              {/* Text */}
-              <div className={idx % 2 === 1 ? "md:order-2" : ""}>
-                <p className="text-sm font-medium text-muted-foreground">
-                  {b.eyebrow}
-                </p>
-                <h3 className="font-heading mt-3 text-xl leading-snug font-medium tracking-[-0.02em] md:text-2xl">
-                  {b.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  {b.desc}
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Button size="sm" className="rounded-full">
-                    {b.ctaPrimary}
-                    <HugeiconsIcon
-                      icon={ArrowRight01Icon}
-                      data-icon="inline-end"
-                    />
-                  </Button>
-                  <Button variant="outline" size="sm" className="rounded-full">
-                    {b.ctaSecondary}
-                  </Button>
+      <div className="mt-10 space-y-6 md:mt-12 md:space-y-8">
+        {blocks.map((b, idx) => (
+          <Reveal key={b.title}>
+            <Card className="overflow-hidden rounded-panel border-0 bg-secondary p-0 shadow-none">
+              <div className="grid items-center md:grid-cols-2">
+                {/* Text — mirrors ReadyCTA copy column */}
+                <div
+                  className={
+                    idx % 2 === 1
+                      ? "px-6 py-7 md:order-2 md:py-10 md:pr-9 md:pl-10"
+                      : "px-6 py-7 md:py-10 md:pr-10 md:pl-9"
+                  }
+                >
+                  <p className="text-sm leading-5 font-medium text-muted-foreground">
+                    {b.eyebrow}
+                  </p>
+                  <h3 className="font-heading mt-3 text-[1.375rem] leading-[1.2] font-medium tracking-[-0.025em] text-balance md:text-[1.625rem]">
+                    {b.title}
+                  </h3>
+                  <p className="mt-4 max-w-prose text-[0.9375rem] leading-7 text-pretty text-muted-foreground">
+                    {b.desc}
+                  </p>
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    <Button
+                      size="sm"
+                      className="rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
+                    >
+                      {b.ctaPrimary}
+                      <HugeiconsIcon
+                        icon={ArrowRight01Icon}
+                        data-icon="inline-end"
+                      />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="rounded-full bg-card"
+                    >
+                      {b.ctaSecondary}
+                    </Button>
+                  </div>
                 </div>
-                <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1">
-                    <HugeiconsIcon
-                      icon={CheckmarkCircle02Icon}
-                      className="size-3.5 text-primary"
-                    />
-                    No passwords stored
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1">
-                    <HugeiconsIcon
-                      icon={CheckmarkCircle02Icon}
-                      className="size-3.5 text-primary"
-                    />
-                    OAuth only
-                  </span>
+
+                {/* Painterly panel — one painting per block, same colour grade */}
+                <div
+                  className={
+                    idx % 2 === 1
+                      ? "relative h-[240px] overflow-hidden sm:h-[300px] md:my-5 md:ml-5 md:h-[400px] md:rounded-card"
+                      : "relative h-[240px] overflow-hidden sm:h-[300px] md:my-5 md:mr-5 md:h-[400px] md:rounded-card"
+                  }
+                >
+                  <Image
+                    src={b.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    // Same colour grade on all three paintings so different
+                    // art still reads as one family with the CTA panel.
+                    className={`object-cover ${b.imagePosition} [filter:hue-rotate(-42deg)_saturate(0.55)_brightness(1.04)]`}
+                  />
                 </div>
               </div>
-
-              {/* Mock video / media — theme Card */}
-              <Card className="overflow-hidden bg-muted/40 p-2 md:p-3">
-                <CardContent className="p-0">
-                  <div className="aspect-video overflow-hidden rounded-2xl border bg-black">
-                    {/* Legacy videos replaced with YouTube demo when available; fallback placeholder */}
-                    {idx === 1 ? (
-                      <iframe
-                        className="h-full w-full"
-                        src="https://www.youtube.com/embed/FR5e4r_QYfA?rel=0&modestbranding=1"
-                        title={b.title}
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowFullScreen
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-muted p-6 text-center">
-                        <span className="flex size-12 items-center justify-center rounded-2xl bg-card border">
-                          <HugeiconsIcon
-                            icon={
-                              idx === 0
-                                ? ZapIcon
-                                : idx === 2
-                                  ? LayoutGridIcon
-                                  : PlayIcon
-                            }
-                            className="size-6 text-muted-foreground"
-                          />
-                        </span>
-                        <p className="text-sm font-medium">Legacy demo video</p>
-                        <p className="max-w-xs text-xs text-muted-foreground">
-                          Your browser doesn&apos;t support this video. Preview
-                          of {b.eyebrow.toLowerCase()} workflow.
-                        </p>
-                        <Badge variant="secondary" className="rounded-full">
-                          <HugeiconsIcon
-                            icon={Calendar03Icon}
-                            className="size-3"
-                          />
-                          post-bridge.com {b.eyebrow.toLowerCase()}
-                        </Badge>
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex items-center justify-between px-2 pt-3 text-xs text-muted-foreground">
-                    <span className="inline-flex gap-1">
-                      {["X", "IG", "LI", "FB"].map((p) => (
-                        <span
-                          key={p}
-                          className="rounded-full border bg-card px-2 py-0.5 text-[10px] font-medium"
-                        >
-                          {p}
-                        </span>
-                      ))}
-                    </span>
-                    <span>30 seconds → all platforms</span>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          ))}
-        </div>
-
-        {/* Stats — legacy: 9 platforms, 0 posts, 2 min */}
-        <Card className="mt-16 bg-muted/40">
-          <CardContent className="grid gap-6 p-6 md:grid-cols-3 md:p-8">
-            <div className="text-center">
-              <p className="text-3xl font-semibold tracking-tight">9</p>
-              <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
-                Social platforms supported
-              </p>
-            </div>
-            <div className="text-center border-t pt-6 md:border-t-0 md:border-l md:pt-0">
-              <p className="text-3xl font-semibold tracking-tight">3M+</p>
-              <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
-                Posts published by users
-              </p>
-            </div>
-            <div className="text-center border-t pt-6 md:border-t-0 md:border-l md:pt-0">
-              <p className="text-3xl font-semibold tracking-tight">2 min</p>
-              <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
-                Average time to post everywhere
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+            </Card>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,78 +1,85 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import Reveal from "@/components/motion/Reveal";
+import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 
 export default function FounderStory() {
   return (
-    <section id="founder-story">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
-        <div className="grid gap-8 md:grid-cols-[320px_1fr] md:gap-12 items-start">
-          <Card className="overflow-hidden bg-muted/40 p-3">
-            <CardContent className="p-0">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl border bg-muted flex items-center justify-center">
-                <Avatar className="size-24">
-                  <AvatarFallback className="text-xl">JK</AvatarFallback>
-                </Avatar>
-              </div>
-              <div className="p-4 text-center">
-                <p className="text-sm font-semibold">Jack — Founder of post bridge</p>
-                <p className="text-xs text-muted-foreground">Built this for himself, now for 1,405 users</p>
-                <Badge variant="secondary" className="mt-3 rounded-full">
-                  Human support
-                </Badge>
-              </div>
-            </CardContent>
-          </Card>
+    <Section id="founder-story">
+      <SectionHeader
+        align="left"
+        eyebrow="Founder note"
+        title="I was losing an hour every day"
+        titleMuted="so I built Post Bridge."
+      />
 
-          <div>
-            <SectionHeader
-              align="left"
-              eyebrow="Heyo! it's jack — the guy who made post bridge"
-              title="I was spending over 1 hour every single day"
-              titleMuted="posting the same content."
-            />
-            <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-              <p>
-                going from one app to another, then switching accounts multiple times, switching back and forth… it
-                sucked.
-              </p>
-              <p>
-                and what also sucked was the existing tools that i needed… they were way too expensive
-                ($150-$300/month) for my needs and way too damn complex.
-              </p>
-              <p>
-                i needed something lightweight and simple, something affordable.
-              </p>
-              <p className="font-medium text-foreground">
-                i searched far and wide but couldn&apos;t find what i needed, so i built it myself. and thats how i
-                made post bridge
-              </p>
-              <p>
-                turns out thousands of others, like you, are just like me! so i made it into a business
-              </p>
-              <p>
-                since then i&apos;ve used post bridge daily to grow my own mobile app (now at 100k+ downloads) and to
-                generate 100M+ views just on my accounts alone
-              </p>
-              <p>
-                all while spending less time than ever managing my socials, using post bridge.
-              </p>
-              <p className="font-medium text-foreground">
-                and there are 1000+ founders using it to save hours every week too
-              </p>
-              <p>if you want to join them and save an hour this week you can try it for FREE, just click the button below</p>
+      {/* Both outer and inner use bg-secondary so no color split — just the
+          rounded inset. Shell radius is the page's panel size. */}
+      <Reveal className="mt-10 md:mt-12">
+        <div className="overflow-hidden rounded-panel bg-secondary p-2 sm:p-3">
+          <div className="grid overflow-hidden rounded-card bg-secondary md:grid-cols-[380px_1fr] lg:grid-cols-[440px_1fr]">
+            {/* Left — founder media, no play affordance */}
+            <div className="relative overflow-hidden bg-muted">
+              <img
+                src="/jack-avatar.jpg"
+                alt="Jack, founder of Post Bridge"
+                className="h-full min-h-[280px] w-full object-cover sm:min-h-[340px] md:min-h-[420px] lg:min-h-[480px]"
+              />
             </div>
-            <Button className="mt-8 rounded-full" size="lg">
-              Try it for free
-              <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
-            </Button>
+
+            {/* Right — same bg as shell, no split */}
+            <div className="flex flex-col bg-secondary px-6 py-8 sm:px-8 md:px-9 md:py-9 lg:px-10 lg:py-10">
+              <blockquote className="font-heading max-w-[560px] text-[1.375rem] leading-[1.28] font-medium tracking-[-0.025em] text-balance text-foreground sm:text-[1.5rem] lg:text-[1.75rem]">
+                <span>
+                  &ldquo;Before Post Bridge, I drowned in repetitive posting and
+                  switching accounts for hours.
+                </span>{" "}
+                <span className="font-normal text-muted-foreground">
+                  Now most posts ship themselves — and I finally focus on
+                  building the product that matters.&rdquo;
+                </span>
+              </blockquote>
+
+              {/* attribution */}
+              <div className="mt-7">
+                <p className="text-[0.9375rem] leading-none font-medium text-foreground">
+                  Jack
+                </p>
+                <p className="mt-2 text-sm leading-none text-muted-foreground">
+                  Founder of Post Bridge
+                </p>
+              </div>
+
+              {/* stats — same type scale as other sections, muted labels */}
+              <div className="mt-auto grid grid-cols-3 gap-6 pt-10 md:pt-12">
+                <div>
+                  <p className="font-heading text-[1.75rem] leading-none font-[350] tracking-[-0.03em] text-foreground sm:text-[2rem]">
+                    1 hr
+                  </p>
+                  <p className="mt-2.5 text-[0.8125rem] leading-5 text-muted-foreground">
+                    Saved every day
+                  </p>
+                </div>
+                <div>
+                  <p className="font-heading text-[1.75rem] leading-none font-[350] tracking-[-0.03em] text-foreground sm:text-[2rem]">
+                    100M+
+                  </p>
+                  <p className="mt-2.5 text-[0.8125rem] leading-5 text-muted-foreground">
+                    Views generated
+                  </p>
+                </div>
+                <div>
+                  <p className="font-heading text-[1.75rem] leading-none font-[350] tracking-[-0.03em] text-foreground sm:text-[2rem]">
+                    1,400+
+                  </p>
+                  <p className="mt-2.5 text-[0.8125rem] leading-5 text-muted-foreground">
+                    Founders onboard
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   );
 }

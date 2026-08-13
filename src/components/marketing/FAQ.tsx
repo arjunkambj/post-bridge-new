@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 
 const faqs = [
@@ -51,38 +52,35 @@ const faqs = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="scroll-mt-16">
-      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
-        <SectionHeader
-          align="left"
-          eyebrow="FAQ"
-          title="You have questions."
-          titleMuted="We have answers."
-        />
+    <Section id="faq">
+      <SectionHeader
+        align="left"
+        eyebrow="FAQ"
+        title="You have questions."
+        titleMuted="We have answers."
+      />
 
-        {/* Two columns of standalone cards; items-start keeps a card from
-            stretching when its neighbour is open. */}
-        <Accordion className="mt-10 md:mt-12 grid gap-3 overflow-visible rounded-none border-0 md:grid-cols-2 md:items-start">
-          {faqs.map((item) => (
-            <AccordionItem
-              key={item.q}
-              value={item.q}
-              className="rounded-2xl border-0 not-last:border-0 bg-secondary shadow-none ring-0 outline-none transition-colors data-open:bg-secondary"
+      {/* Two columns of standalone cards; items-start keeps a card from
+          stretching when its neighbour is open. */}
+      <Accordion className="mt-10 grid gap-3 overflow-visible rounded-none border-0 md:mt-12 md:grid-cols-2 md:items-start">
+        {faqs.map((item) => (
+          <AccordionItem
+            key={item.q}
+            value={item.q}
+            className="rounded-card border-0 bg-secondary shadow-none ring-0 outline-none transition-colors not-last:border-0 data-open:bg-secondary"
+          >
+            <AccordionTrigger
+              indicator="plus"
+              className="cursor-pointer items-start p-5 text-left text-[0.9375rem] leading-6 font-medium tracking-[-0.01em] text-foreground hover:no-underline [&_svg]:mt-[1px]"
             >
-              <AccordionTrigger
-                indicator="plus"
-                className="cursor-pointer items-start p-5 text-left text-[0.9375rem] leading-6 font-medium tracking-[-0.01em] text-foreground hover:no-underline [&_svg]:mt-[1px]"
-              >
-                {item.q}
-              </AccordionTrigger>
-              <AccordionContent className="px-1 pb-5 text-[0.9375rem] leading-7 tracking-[-0.005em] text-pretty text-muted-foreground max-w-[62ch]">
-                {item.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-
-      </div>
-    </section>
+              {item.q}
+            </AccordionTrigger>
+            <AccordionContent className="max-w-[62ch] px-1 pb-5 text-[0.9375rem] leading-7 tracking-[-0.005em] text-pretty text-muted-foreground">
+              {item.a}
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </Section>
   );
 }

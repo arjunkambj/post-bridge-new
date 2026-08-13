@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import Reveal from "@/components/motion/Reveal";
+import Section from "./Section";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
@@ -24,19 +26,19 @@ const accounts = [
 
 export default function ReadyCTA() {
   return (
-    <section>
-      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20 lg:py-24 xl:py-28 2xl:py-32">
-        <Card className="overflow-hidden rounded-[2rem] border-0 bg-secondary p-0 shadow-none">
+    <Section>
+      <Reveal>
+        <Card className="overflow-hidden rounded-panel border-0 bg-secondary p-0 shadow-none">
           <div className="grid items-center md:grid-cols-2">
             {/* Copy */}
-            <div className="px-5 py-6 md:py-8 md:pr-4 md:pl-8">
-              <h2 className="font-heading text-[2rem] leading-[1.06] font-medium tracking-[-0.032em] text-balance md:text-[2.75rem]">
+            <div className="px-6 py-7 md:py-10 md:pr-4 md:pl-9">
+              <h2 className="font-heading text-[1.875rem] leading-[1.08] font-medium tracking-[-0.032em] text-balance sm:text-[2.25rem] md:text-[2.5rem] md:leading-[1.06] lg:text-[2.75rem]">
                 Give your mornings
                 <span className="block font-normal text-muted-foreground">
                   back to yourself.
                 </span>
               </h2>
-              <p className="mt-4 max-w-sm text-[0.9375rem] leading-7 text-pretty text-muted-foreground">
+              <p className="mt-5 max-w-sm text-[0.9375rem] leading-7 text-pretty text-muted-foreground">
                 Join thousands of busy founders who save hours every week with
                 post bridge. Start your free trial today.
               </p>
@@ -47,7 +49,7 @@ export default function ReadyCTA() {
             </div>
 
             {/* Painterly panel with the composer floating on top */}
-            <div className="relative h-[300px] overflow-hidden md:my-5 md:mr-5 md:h-[420px] md:rounded-2xl">
+            <div className="relative h-[280px] overflow-hidden sm:h-[320px] md:my-5 md:mr-5 md:h-[400px] md:rounded-card">
               <Image
                 src="/cta-meadow.png"
                 alt=""
@@ -56,7 +58,7 @@ export default function ReadyCTA() {
                 className="object-cover [filter:hue-rotate(-42deg)_saturate(0.85)]"
               />
 
-              <div className="absolute top-1/2 left-6 -right-4 md:-right-10 -translate-y-1/2 rounded-2xl border bg-card p-5 shadow-2xl shadow-black/10">
+              <div className="absolute top-1/2 -right-4 left-6 -translate-y-1/2 rounded-card border bg-card p-5 shadow-2xl shadow-black/10 md:-right-10">
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-medium">New post</p>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[0.6875rem] font-medium text-primary">
@@ -92,7 +94,7 @@ export default function ReadyCTA() {
             </div>
           </div>
         </Card>
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   );
 }

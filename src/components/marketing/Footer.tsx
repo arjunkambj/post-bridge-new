@@ -79,8 +79,8 @@ const sections: { title: string; links: FooterLink[] }[] = [
 
 export default function Footer() {
   return (
-    <footer id="tools" className="scroll-mt-16 border-t bg-background">
-      <div className="mx-auto max-w-7xl px-6 pt-8 md:pt-10 lg:pt-12 xl:pt-16 2xl:pt-20 pb-10">
+    <footer id="tools" className="scroll-mt-20 border-t bg-background">
+      <div className="mx-auto w-full max-w-7xl px-5 pt-12 pb-10 sm:px-6 md:pt-14 lg:px-8 lg:pt-16 xl:pt-20">
         {/* Row 1 — about + social */}
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="max-w-md">

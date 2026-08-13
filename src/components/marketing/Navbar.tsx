@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import Logo from "@/components/layout/Logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,6 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 
@@ -22,18 +25,38 @@ const links = [
 ];
 
 export default function Navbar() {
+  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+
+  // Single threshold with a small dead zone so the bar can't flicker between
+  // states while the page settles after a scroll.
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setScrolled((was) => (was ? y > 8 : y > 24));
+  });
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
+    <header className="pointer-events-none sticky top-0 z-50 flex h-20 w-full items-center px-4 sm:px-5 lg:px-6">
+      <motion.div
+        initial={false}
+        animate={{ maxWidth: scrolled ? "64rem" : "80rem" }}
+        transition={{ type: "spring", stiffness: 240, damping: 30, mass: 0.9 }}
+        className={cn(
+          "pointer-events-auto mx-auto grid h-16 w-full grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-[1.25rem] border pr-3 pl-4 sm:pl-5",
+          "transition-[background-color,border-color,box-shadow] duration-300 ease-out",
+          scrolled
+            ? "border-border/60 bg-card/85 shadow-[0_14px_40px_-24px_oklch(0_0_0/0.45)] backdrop-blur-xl supports-[backdrop-filter]:bg-card/75"
+            : "border-transparent bg-transparent shadow-none",
+        )}
+      >
         <Logo href="#" />
 
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 lg:flex">
+        {/* Desktop nav — centred column, so the bar stays balanced in both states */}
+        <nav className="hidden items-center gap-1 justify-self-center lg:flex">
           {links.map((l) => (
             <a
               key={l.label}
               href={l.href}
-              className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="rounded-full px-3.5 py-2 text-sm leading-5 font-medium tracking-[-0.005em] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {l.label}
             </a>
@@ -41,11 +64,8 @@ export default function Navbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
-          <Button
-            size="sm"
-            className="rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
-          >
+        <div className="col-start-3 flex items-center gap-2 justify-self-end">
+          <Button className="rounded-full px-5 text-sm [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5">
             Log in
             <HugeiconsIcon
               icon={ArrowRight01Icon}
@@ -103,7 +123,7 @@ export default function Navbar() {
             </SheetContent>
           </Sheet>
         </div>
-      </div>
+      </motion.div>
     </header>
   );
 }
