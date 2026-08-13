@@ -1,29 +1,32 @@
 import Image from "next/image";
+import { Icon } from "@iconify/react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 import Section from "./Section";
+import { platforms } from "./platforms";
 import { BODY, PANEL_MEDIA, PANEL_PADDING } from "./rhythm";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowRight01Icon,
-  Calendar03Icon,
-  Facebook02Icon,
-  InstagramIcon,
-  Linkedin01Icon,
-  NewTwitterIcon,
-  TiktokIcon,
-  YoutubeIcon,
-} from "@hugeicons/core-free-icons";
+import { ArrowRight01Icon, Calendar03Icon } from "@hugeicons/core-free-icons";
 
+/**
+ * The accounts this mock post fans out to. One avatar per connected account,
+ * badged with the platform it posts to — the same "who + where" pairing the
+ * testimonial authors use, so the row reads as *your accounts across
+ * platforms* rather than as a list of platform logos.
+ */
 const accounts = [
-  InstagramIcon,
-  NewTwitterIcon,
-  TiktokIcon,
-  Linkedin01Icon,
-  YoutubeIcon,
-  Facebook02Icon,
-];
+  { platform: "Instagram", avatar: "/avatars/a1.jpg", initials: "AK" },
+  { platform: "Twitter/X", avatar: "/avatars/a2.jpg", initials: "ND" },
+  { platform: "TikTok", avatar: "/avatars/a3.jpg", initials: "AB" },
+  { platform: "LinkedIn", avatar: "/avatars/a4.jpg", initials: "FE" },
+  { platform: "YouTube", avatar: "/avatars/a5.jpg", initials: "JS" },
+].map((account) => {
+  const platform = platforms.find((p) => p.label === account.platform);
+  if (!platform) throw new Error(`Unknown platform: ${account.platform}`);
+  return { ...account, ...platform };
+});
 
 export default function ReadyCTA() {
   return (
@@ -69,10 +72,12 @@ export default function ReadyCTA() {
                 className="object-cover object-center [filter:hue-rotate(-42deg)_saturate(0.55)_brightness(1.04)]"
               />
 
-              <div className="absolute top-1/2 -right-2 left-6 -translate-y-1/2 rounded-card border bg-card p-5 shadow-2xl shadow-black/10 sm:-right-4 md:-right-10">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-medium">New post</p>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[0.6875rem] font-medium text-primary">
+              {/* Inset on both sides: the panel above clips overflow, so a card
+                  that overhangs the edge gets its right-hand content cut off. */}
+              <div className="absolute inset-x-5 top-1/2 -translate-y-1/2 rounded-card border bg-card p-4 shadow-2xl shadow-black/10 sm:inset-x-8 sm:p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-sm leading-5 font-medium">New post</p>
+                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[0.6875rem] leading-4 font-medium text-primary">
                     <HugeiconsIcon icon={Calendar03Icon} className="size-3" />
                     Today, 9:00 AM
                   </span>
@@ -83,22 +88,37 @@ export default function ReadyCTA() {
                   write-up in the replies 👇
                 </p>
 
-                <div className="mt-5 flex items-center justify-between border-t pt-4">
-                  <div className="flex -space-x-2">
-                    {accounts.map((icon, i) => (
-                      <span
-                        key={i}
-                        className="flex size-8 items-center justify-center rounded-full border bg-card"
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t pt-4">
+                  {/* Not overlapped — each avatar carries a badge, and an
+                      overlap would hide the badge underneath the next one. */}
+                  <ul className="flex items-center gap-1.5 sm:gap-2">
+                    {accounts.map((account) => (
+                      <li
+                        key={account.platform}
+                        className="relative shrink-0"
+                        title={`Posting to ${account.platform}`}
                       >
-                        <HugeiconsIcon
-                          icon={icon}
-                          className="size-4 text-foreground"
-                        />
-                      </span>
+                        <Avatar className="size-7 sm:size-8">
+                          <AvatarImage src={account.avatar} alt="" />
+                          <AvatarFallback className="text-[0.625rem] font-medium">
+                            {account.initials}
+                          </AvatarFallback>
+                        </Avatar>
+                        <span
+                          aria-hidden
+                          className="absolute -right-1 -bottom-1 grid size-[15px] place-items-center rounded-full bg-card ring-2 ring-card sm:size-4"
+                        >
+                          <Icon
+                            icon={account.icon}
+                            className="size-2 sm:size-[9px]"
+                            style={{ color: account.color }}
+                          />
+                        </span>
+                      </li>
                     ))}
-                  </div>
-                  <span className="hidden text-xs text-muted-foreground sm:inline">
-                    6 accounts
+                  </ul>
+                  <span className="text-xs leading-4 text-muted-foreground">
+                    {accounts.length} accounts
                   </span>
                 </div>
               </div>
