@@ -1,3 +1,5 @@
+import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 import Reveal from "@/components/motion/Reveal";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -380,6 +382,10 @@ function Author({ t }: { t: Testimonial }) {
           {t.handle}
         </span>
       </span>
+      <HugeiconsIcon
+        icon={ArrowUpRight01Icon}
+        className="size-4 shrink-0 text-muted-foreground transition-colors duration-200 ease-out group-hover/author:text-foreground"
+      />
     </a>
   );
 }

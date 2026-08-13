@@ -136,6 +136,8 @@
     --sidebar-ring: oklch(0.54 0.13 153.45);
 }
 
+@import "lenis/dist/lenis.css";
+
 /* Lenis recommended CSS — prevents double scroll-bars and conflicts with native smooth */
 html.lenis,
 html.lenis body {

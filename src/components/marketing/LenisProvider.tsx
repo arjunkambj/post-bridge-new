@@ -1,39 +1,32 @@
 "use client";
 
-import Lenis from "lenis";
-import { useEffect, useRef } from "react";
+import { ReactLenis } from "lenis/react";
+import { useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 
-export default function LenisProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const lenisRef = useRef<Lenis | null>(null);
+function easeOutExpo(t: number) {
+  return t === 1 ? 1 : 1 - 2 ** (-10 * t);
+}
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+export default function LenisProvider({ children }: { children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
 
-    const lenis = new Lenis({
-      lerp: 0.08,
-      duration: 1.1,
-      smoothWheel: true,
-      gestureOrientation: "vertical",
-    });
-    lenisRef.current = lenis;
+  if (reduceMotion) return children;
 
-    let rafId = 0;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
-    };
-  }, []);
-
-  return <>{children}</>;
+  return (
+    <ReactLenis
+      root
+      options={{
+        autoRaf: true,
+        anchors: true,
+        duration: 1.2,
+        easing: easeOutExpo,
+        smoothWheel: true,
+        gestureOrientation: "vertical",
+        touchMultiplier: 1.1,
+      }}
+    >
+      {children}
+    </ReactLenis>
+  );
 }

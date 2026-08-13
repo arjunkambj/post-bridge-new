@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowRight01Icon,
   Calendar03Icon,
@@ -5,8 +7,15 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Icon } from "@iconify/react";
+import { easeOut } from "motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
 import Image from "next/image";
-import Reveal from "@/components/motion/Reveal";
+import { useRef } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,7 +24,6 @@ import {
   BODY,
   HEADER_GAP,
   OVERLINE,
-  PANEL_HEADING,
   PANEL_MEDIA,
   PANEL_PADDING,
   SOFT_CHIP,
@@ -49,14 +57,14 @@ const scheduledToday = [
   },
 ] as const;
 
-const scheduled = [
+const library = [
   {
-    time: "Today, 4:40 PM",
+    status: "Live",
     caption: "Take action on these and 1,000+ more hobbies.",
     labels: ["Instagram", "TikTok", "YouTube"],
   },
   {
-    time: "Today, 8:00 PM",
+    status: "Published",
     caption: "Same idea, rewritten for each platform.",
     labels: ["Instagram", "Twitter/X", "LinkedIn"],
   },
@@ -169,27 +177,27 @@ function ContentPreview() {
   return (
     <FeatureCard>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm leading-5 font-medium">Scheduled posts</p>
+        <p className="text-sm leading-5 font-medium">Your posts</p>
         <span className={SOFT_CHIP}>
           <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-3" />
-          Updated
+          All caught up
         </span>
       </div>
 
       <ul className="mt-4 space-y-3">
-        {scheduled.map((item) => (
+        {library.map((item) => (
           <li
-            key={item.time}
+            key={item.caption}
             className="rounded-[1.25rem] border bg-secondary/70 p-3"
           >
             <p className="text-xs leading-4 text-muted-foreground">
-              {item.time}
+              {item.status}
             </p>
             <p className="mt-1 text-sm leading-5">{item.caption}</p>
             <div className="mt-3 flex items-center justify-between gap-3">
               <PlatformMarks labels={item.labels} />
               <span className="text-xs leading-4 font-medium text-primary">
-                Edit
+                View
               </span>
             </div>
           </li>
@@ -231,6 +239,115 @@ function FeaturePreview({
   return <StudioPreview />;
 }
 
+type FeatureBlock = (typeof blocks)[number];
+
+function StickyFeatureCard({
+  block,
+  index,
+  total,
+}: {
+  block: FeatureBlock;
+  index: number;
+  total: number;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduceMotion ? [1, 1] : [1, 0.94],
+    { ease: easeOut },
+  );
+  const overlay = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduceMotion ? [0, 0] : [0, 0.18],
+    { ease: easeOut },
+  );
+
+  return (
+    <article
+      ref={ref}
+      className="sticky"
+      style={{
+        top: `calc(5.75rem + ${index * 0.85}rem)`,
+        zIndex: index + 1,
+      }}
+    >
+      <motion.div
+        style={{ scale, transformOrigin: "top center" }}
+        className={cn(
+          "overflow-hidden rounded-panel bg-secondary p-2 sm:p-3",
+          index < total - 1 && "mb-6 md:mb-8",
+        )}
+      >
+        <div className="relative grid items-center overflow-hidden rounded-card bg-secondary md:grid-cols-2">
+          <div
+            className={cn(
+              "flex flex-col",
+              PANEL_PADDING,
+              index % 2 === 1 && "md:order-2",
+            )}
+          >
+            <p className={`text-muted-foreground ${OVERLINE}`}>
+              {block.eyebrow}
+            </p>
+            <h3 className="font-heading mt-3 text-[1.75rem] leading-[1.12] font-medium tracking-[-0.03em] text-balance md:text-[2rem] md:leading-[1.1]">
+              {block.title}
+            </h3>
+            <p className={`mt-4 max-w-[54ch] text-muted-foreground ${BODY}`}>
+              {block.desc}
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button
+                size="sm"
+                className="rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
+              >
+                {block.ctaPrimary}
+                <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-full bg-card"
+              >
+                {block.ctaSecondary}
+              </Button>
+            </div>
+          </div>
+
+          <div
+            className={cn(
+              "relative h-full overflow-hidden bg-muted",
+              PANEL_MEDIA,
+            )}
+          >
+            <Image
+              src={block.art}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover object-center [filter:hue-rotate(-42deg)_saturate(0.55)_brightness(1.04)]"
+            />
+            <FeaturePreview kind={block.preview} />
+          </div>
+
+          <motion.div
+            aria-hidden
+            style={{ opacity: overlay }}
+            className="pointer-events-none absolute inset-0 bg-background"
+          />
+        </div>
+      </motion.div>
+    </article>
+  );
+}
+
 export default function Features() {
   return (
     <Section id="features">
@@ -240,66 +357,14 @@ export default function Features() {
         titleMuted="With us it takes 30 seconds."
       />
 
-      <div className={`${HEADER_GAP} space-y-12 md:space-y-16`}>
-        {blocks.map((b, idx) => (
-          <Reveal key={b.title}>
-            <div className="overflow-hidden rounded-panel bg-secondary p-2 sm:p-3">
-              <div className="grid items-center overflow-hidden rounded-card bg-secondary md:grid-cols-2">
-                <div
-                  className={cn(
-                    "flex flex-col",
-                    PANEL_PADDING,
-                    idx % 2 === 1 && "md:order-2",
-                  )}
-                >
-                  <p className={`text-muted-foreground ${OVERLINE}`}>
-                    {b.eyebrow}
-                  </p>
-                  <h3 className={`mt-3 ${PANEL_HEADING}`}>{b.title}</h3>
-                  <p
-                    className={`mt-4 max-w-[54ch] text-muted-foreground ${BODY}`}
-                  >
-                    {b.desc}
-                  </p>
-                  <div className="mt-7 flex flex-wrap gap-3">
-                    <Button
-                      size="sm"
-                      className="rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
-                    >
-                      {b.ctaPrimary}
-                      <HugeiconsIcon
-                        icon={ArrowRight01Icon}
-                        data-icon="inline-end"
-                      />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="rounded-full bg-card"
-                    >
-                      {b.ctaSecondary}
-                    </Button>
-                  </div>
-                </div>
-
-                <div
-                  className={cn(
-                    "relative h-full overflow-hidden bg-muted",
-                    PANEL_MEDIA,
-                  )}
-                >
-                  <Image
-                    src={b.art}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover object-center [filter:hue-rotate(-42deg)_saturate(0.55)_brightness(1.04)]"
-                  />
-                  <FeaturePreview kind={b.preview} />
-                </div>
-              </div>
-            </div>
-          </Reveal>
+      <div className={`${HEADER_GAP} relative`}>
+        {blocks.map((block, index) => (
+          <StickyFeatureCard
+            key={block.title}
+            block={block}
+            index={index}
+            total={blocks.length}
+          />
         ))}
       </div>
     </Section>

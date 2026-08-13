@@ -1,11 +1,9 @@
-import { Icon } from "@iconify/react";
-import { Button } from "@/components/ui/button";
-import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Icon } from "@iconify/react";
 import Reveal from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import Section from "./Section";
-import SectionHeader from "./SectionHeader";
 import { platforms } from "./platforms";
 import {
   BODY,
@@ -15,6 +13,8 @@ import {
   HEADER_GAP,
   PANEL_HEADING,
 } from "./rhythm";
+import Section from "./Section";
+import SectionHeader from "./SectionHeader";
 
 export default function Integrations() {
   return (
@@ -26,13 +26,15 @@ export default function Integrations() {
           title="Every platform."
           titleMuted="One place to post."
         />
-        <Button
-          size="sm"
-          className="shrink-0 rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5 active:[&_svg]:translate-x-0"
-        >
-          View all platforms
-          <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
-        </Button>
+        <Reveal>
+          <Button
+            size="sm"
+            className="shrink-0 rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5 active:[&_svg]:translate-x-0"
+          >
+            View all platforms
+            <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
+          </Button>
+        </Reveal>
       </div>
 
       {/* Platform grid — color icons without bg, like hero; generous gaps */}

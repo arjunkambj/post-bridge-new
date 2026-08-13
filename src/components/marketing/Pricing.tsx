@@ -1,17 +1,17 @@
 "use client";
 
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { Icon } from "@iconify/react";
 import { useState } from "react";
+import Reveal from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
-import Reveal from "@/components/motion/Reveal";
-import Section from "./Section";
-import SectionHeader from "./SectionHeader";
 import { PLATFORM_ICON, platforms } from "./platforms";
 import { CARD_PADDING, GRID_GAP, HEADER_GAP, OVERLINE } from "./rhythm";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import Section from "./Section";
+import SectionHeader from "./SectionHeader";
 
 type Cycle = "monthly" | "yearly";
 
@@ -276,38 +276,44 @@ export default function Pricing() {
       <div
         className={cn(HEADER_GAP, "flex flex-col items-center gap-8 md:gap-10")}
       >
-        <div className="flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => setCycle("monthly")}
-            className={cn(
-              "text-sm leading-5 font-medium transition-colors",
-              cycle === "monthly" ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            Monthly
-          </button>
-          <Switch
-            checked={cycle === "yearly"}
-            onCheckedChange={(checked) =>
-              setCycle(checked ? "yearly" : "monthly")
-            }
-            aria-label="Bill yearly"
-          />
-          <button
-            type="button"
-            onClick={() => setCycle("yearly")}
-            className={cn(
-              "flex items-center gap-2 text-sm leading-5 font-medium transition-colors",
-              cycle === "yearly" ? "text-foreground" : "text-muted-foreground",
-            )}
-          >
-            Yearly
-            <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[0.6875rem] leading-4 font-semibold text-primary">
-              1 month free
-            </span>
-          </button>
-        </div>
+        <Reveal>
+          <div className="flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setCycle("monthly")}
+              className={cn(
+                "text-sm leading-5 font-medium transition-colors",
+                cycle === "monthly"
+                  ? "text-foreground"
+                  : "text-muted-foreground",
+              )}
+            >
+              Monthly
+            </button>
+            <Switch
+              checked={cycle === "yearly"}
+              onCheckedChange={(checked) =>
+                setCycle(checked ? "yearly" : "monthly")
+              }
+              aria-label="Bill yearly"
+            />
+            <button
+              type="button"
+              onClick={() => setCycle("yearly")}
+              className={cn(
+                "flex items-center gap-2 text-sm leading-5 font-medium transition-colors",
+                cycle === "yearly"
+                  ? "text-foreground"
+                  : "text-muted-foreground",
+              )}
+            >
+              Yearly
+              <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[0.6875rem] leading-4 font-semibold text-primary">
+                1 month free
+              </span>
+            </button>
+          </div>
+        </Reveal>
 
         <div className="w-full self-stretch">
           <PriceGrid cycle={cycle} />
@@ -315,7 +321,7 @@ export default function Pricing() {
       </div>
 
       {/* Same strip as the hero — one list, one icon set, one size. */}
-      <div
+      <Reveal
         className={cn(
           HEADER_GAP,
           "flex flex-wrap items-center justify-center gap-4",
@@ -340,7 +346,7 @@ export default function Pricing() {
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
     </Section>
   );
 }

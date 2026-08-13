@@ -1,16 +1,24 @@
 "use client";
 
-import Image from "next/image";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { Icon } from "@iconify/react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { easeOut } from "motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "motion/react";
+import Image from "next/image";
+import { useRef } from "react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Section from "./Section";
 import { PLATFORM_ICON, platforms } from "./platforms";
 import { OVERLINE } from "./rhythm";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import Section from "./Section";
 
 const agents = [
   { icon: "simple-icons:openai", color: "#412991", label: "OpenAI" },
@@ -20,7 +28,7 @@ const agents = [
   { icon: "simple-icons:anthropic", color: "#191919", label: "Anthropic" },
 ];
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = "easeOut" as const;
 
 const stack: Variants = {
   hidden: {},
@@ -29,6 +37,17 @@ const stack: Variants = {
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start start", "end start"],
+  });
+  const stageY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduceMotion ? [0, 0] : [0, 56],
+    { ease: easeOut },
+  );
 
   const rise: Variants = {
     hidden: { opacity: 0, y: reduceMotion ? 0 : 16 },
@@ -183,6 +202,8 @@ export default function Hero() {
 
       {/* Video mockup, set on the same painterly canvas the section panels use */}
       <motion.div
+        ref={stageRef}
+        style={{ y: stageY }}
         initial={{ opacity: 0, y: reduceMotion ? 0 : 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.35, ease: EASE }}

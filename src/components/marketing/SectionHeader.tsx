@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { BODY, EYEBROW } from "./rhythm";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = "easeOut" as const;
 
 type SectionHeaderProps = {
   /** Small label above the heading, preceded by a brand rule. */

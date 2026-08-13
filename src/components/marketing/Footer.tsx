@@ -1,6 +1,7 @@
 import { Icon } from "@iconify/react";
-import { Separator } from "@/components/ui/separator";
 import Logo from "@/components/layout/Logo";
+import Reveal from "@/components/motion/Reveal";
+import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { BODY, HEADER_GAP } from "./rhythm";
 
@@ -95,7 +96,7 @@ export default function Footer() {
           the footer closes the page, it doesn't open a new one. */}
       <div className="mx-auto w-full max-w-7xl px-5 pt-16 pb-12 sm:px-6 md:pt-20 lg:px-8 lg:pt-24">
         {/* Row 1 — about + social */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+        <Reveal className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div className="max-w-md">
             <Logo textClassName="text-[1.5rem]" />
             <p className={`mt-4 text-muted-foreground ${BODY}`}>
@@ -123,7 +124,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-        </div>
+        </Reveal>
 
         {/* Row 2 — legacy footer grid, exact legacy sections */}
         <nav
@@ -133,8 +134,8 @@ export default function Footer() {
             "grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4 lg:grid-cols-[repeat(4,max-content)] lg:justify-between lg:gap-x-12",
           )}
         >
-          {sections.map((section) => (
-            <div key={section.title}>
+          {sections.map((section, idx) => (
+            <Reveal key={section.title} delay={idx * 0.06}>
               <h3 className="font-sans text-[0.8125rem] leading-5 font-semibold text-foreground">
                 {section.title}
               </h3>
@@ -150,14 +151,16 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </Reveal>
           ))}
         </nav>
 
-        <Separator className="mt-12 mb-6 opacity-50" />
+        <Reveal>
+          <Separator className="mt-12 mb-6 opacity-50" />
+        </Reveal>
 
         {/* Row 3 — legal + copyright */}
-        <div className="flex flex-col gap-4 text-xs leading-5 text-muted-foreground md:flex-row-reverse md:items-center md:justify-between">
+        <Reveal className="flex flex-col gap-4 text-xs leading-5 text-muted-foreground md:flex-row-reverse md:items-center md:justify-between">
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {legal.map((link) => (
               <li key={link.label}>
@@ -172,7 +175,7 @@ export default function Footer() {
           </ul>
 
           <p>© {new Date().getFullYear()} Post Bridge. All rights reserved.</p>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );
