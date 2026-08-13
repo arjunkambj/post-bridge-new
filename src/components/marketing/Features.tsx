@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/motion/Reveal";
 import Section from "./Section";
@@ -51,17 +50,17 @@ export default function Features() {
         titleMuted="With us it takes 30 seconds."
       />
 
-      <div className="mt-10 space-y-6 md:mt-12 md:space-y-8">
+      <div className="mt-16 space-y-12 md:mt-20 md:space-y-16 lg:mt-24 lg:space-y-20">
         {blocks.map((b, idx) => (
           <Reveal key={b.title}>
-            <Card className="overflow-hidden rounded-panel border-0 bg-secondary p-0 shadow-none">
-              <div className="grid items-center md:grid-cols-2">
+            <div className="overflow-hidden rounded-panel bg-secondary p-2 sm:p-3">
+              <div className="grid items-center overflow-hidden rounded-card bg-secondary md:grid-cols-2">
                 {/* Text — mirrors ReadyCTA copy column */}
                 <div
                   className={
                     idx % 2 === 1
-                      ? "px-6 py-7 md:order-2 md:py-10 md:pr-9 md:pl-10"
-                      : "px-6 py-7 md:py-10 md:pr-10 md:pl-9"
+                      ? "flex flex-col px-6 py-8 sm:px-8 md:order-2 md:px-9 md:py-9 lg:px-10 lg:py-10"
+                      : "flex flex-col px-6 py-8 sm:px-8 md:px-9 md:py-9 lg:px-10 lg:py-10"
                   }
                 >
                   <p className="text-sm leading-5 font-medium text-muted-foreground">
@@ -94,13 +93,8 @@ export default function Features() {
                   </div>
                 </div>
 
-                {/* Painterly panel — one painting per block, same colour grade */}
-                <div
-                  className={
-                    idx % 2 === 1
-                      ? "relative h-[240px] overflow-hidden sm:h-[300px] md:my-5 md:ml-5 md:h-[400px] md:rounded-card"
-                      : "relative h-[240px] overflow-hidden sm:h-[300px] md:my-5 md:mr-5 md:h-[400px] md:rounded-card"
-                  }
+                {/* Painterly panel — outer p-2 provides the gutter like founder note */}
+                <div className="relative h-full min-h-[280px] overflow-hidden bg-muted sm:min-h-[340px] md:min-h-[420px] lg:min-h-[480px]"
                 >
                   <Image
                     src={b.image}
@@ -113,7 +107,7 @@ export default function Features() {
                   />
                 </div>
               </div>
-            </Card>
+            </div>
           </Reveal>
         ))}
       </div>

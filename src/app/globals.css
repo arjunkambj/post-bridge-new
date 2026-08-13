@@ -49,8 +49,8 @@
     /* Two shape sizes for the whole marketing page: `rounded-panel` for
        full-width surfaces (feature blocks, CTA, founder shell) and
        `rounded-card` for anything that sits in a grid. */
-    --radius-panel: 2rem;
-    --radius-card: 1.5rem;
+    --radius-panel: 1.5rem;
+    --radius-card: 1.25rem;
 }
 
 :root {

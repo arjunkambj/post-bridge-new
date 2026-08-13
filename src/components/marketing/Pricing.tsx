@@ -274,7 +274,7 @@ export default function Pricing() {
           titleMuted="with less effort."
         />
 
-        <div className="mt-10 flex flex-col items-center gap-8 md:mt-12 md:gap-10">
+        <div className="mt-16 md:mt-20 lg:mt-24">
           <div className="flex items-center gap-3">
             <button
               type="button"

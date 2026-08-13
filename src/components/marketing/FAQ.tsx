@@ -62,7 +62,7 @@ export default function FAQ() {
 
       {/* Two columns of standalone cards; items-start keeps a card from
           stretching when its neighbour is open. */}
-      <Accordion className="mt-10 grid gap-3 overflow-visible rounded-none border-0 md:mt-12 md:grid-cols-2 md:items-start">
+      <Accordion className="mt-16 grid gap-3 overflow-visible rounded-none border-0 md:mt-20 md:grid-cols-2 md:items-start lg:mt-24">
         {faqs.map((item) => (
           <AccordionItem
             key={item.q}

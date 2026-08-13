@@ -203,7 +203,7 @@ export default function Testimonials() {
         titleMuted="Here's what they say."
       />
 
-      <div className="mt-10 grid items-start gap-3 md:mt-12 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
+      <div className="mt-16 grid items-start gap-3 md:mt-20 md:grid-cols-2 md:gap-4 lg:mt-24 lg:grid-cols-3">
         {testimonials.map((t, idx) => (
           <Reveal
             key={`${t.name}-${t.handle}`}

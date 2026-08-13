@@ -41,7 +41,7 @@ export default function Integrations() {
       </div>
 
       {/* Platform grid — color icons without bg, like hero; generous gaps */}
-      <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-12 md:grid-cols-5 md:gap-4">
+      <div className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-20 md:grid-cols-5 md:gap-4 lg:mt-24">
         {platforms.map((p, idx) => (
           <Reveal key={p.name} delay={(idx % 5) * 0.05} y={14}>
             <div className="flex h-full flex-col items-center gap-3 rounded-card border-0 bg-secondary px-5 py-7 text-center shadow-none md:py-8">

@@ -38,14 +38,17 @@ export default function Navbar() {
     <header className="pointer-events-none sticky top-0 z-50 flex h-20 w-full items-center px-4 sm:px-5 lg:px-6">
       <motion.div
         initial={false}
-        animate={{ maxWidth: scrolled ? "64rem" : "80rem" }}
+        animate={{
+          maxWidth: scrolled ? "64rem" : "80rem",
+          y: scrolled ? 6 : 0,
+        }}
         transition={{ type: "spring", stiffness: 240, damping: 30, mass: 0.9 }}
         className={cn(
           "pointer-events-auto mx-auto grid h-16 w-full grid-cols-[1fr_auto_1fr] items-center gap-4 rounded-[1.25rem] border pr-3 pl-4 sm:pl-5",
-          "transition-[background-color,border-color,box-shadow] duration-300 ease-out",
+          "shadow-none transition-[background-color,border-color] duration-300 ease-out",
           scrolled
-            ? "border-border/60 bg-card/85 shadow-[0_14px_40px_-24px_oklch(0_0_0/0.45)] backdrop-blur-xl supports-[backdrop-filter]:bg-card/75"
-            : "border-transparent bg-transparent shadow-none",
+            ? "border-border/60 bg-card/85 backdrop-blur-xl supports-[backdrop-filter]:bg-card/75"
+            : "border-transparent bg-transparent",
         )}
       >
         <Logo href="#" />

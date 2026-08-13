@@ -14,7 +14,7 @@ export default function FounderStory() {
 
       {/* Both outer and inner use bg-secondary so no color split — just the
           rounded inset. Shell radius is the page's panel size. */}
-      <Reveal className="mt-10 md:mt-12">
+      <Reveal className="mt-16 md:mt-20 lg:mt-24">
         <div className="overflow-hidden rounded-panel bg-secondary p-2 sm:p-3">
           <div className="grid overflow-hidden rounded-card bg-secondary md:grid-cols-[380px_1fr] lg:grid-cols-[440px_1fr]">
             {/* Left — founder media, no play affordance */}
