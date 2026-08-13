@@ -1,31 +1,33 @@
-import Image from "next/image";
+import { ArrowRight01Icon, Calendar03Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { Icon } from "@iconify/react";
+import Image from "next/image";
+import Reveal from "@/components/motion/Reveal";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import Reveal from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
-import Section from "./Section";
 import { platforms } from "./platforms";
-import { BODY, PANEL_MEDIA, PANEL_PADDING } from "./rhythm";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight01Icon, Calendar03Icon } from "@hugeicons/core-free-icons";
+import { BODY, PANEL_MEDIA, PANEL_PADDING, SOFT_CHIP } from "./rhythm";
+import Section from "./Section";
 
 /**
- * The accounts this mock post fans out to. One avatar per connected account,
- * badged with the platform it posts to — the same "who + where" pairing the
- * testimonial authors use, so the row reads as *your accounts across
- * platforms* rather than as a list of platform logos.
+ * The accounts this mock post fans out to. Every avatar is the same person —
+ * these are *one founder's* accounts across platforms, not five different
+ * customers — so the row reads as one post fanning out, with the platform
+ * badge carrying the "where".
  */
+const AVATAR = { src: "/jack-avatar.jpg", initials: "J" };
+
 const accounts = [
-  { platform: "Instagram", avatar: "/avatars/a1.jpg", initials: "AK" },
-  { platform: "Twitter/X", avatar: "/avatars/a2.jpg", initials: "ND" },
-  { platform: "TikTok", avatar: "/avatars/a3.jpg", initials: "AB" },
-  { platform: "LinkedIn", avatar: "/avatars/a4.jpg", initials: "FE" },
-  { platform: "YouTube", avatar: "/avatars/a5.jpg", initials: "JS" },
-].map((account) => {
-  const platform = platforms.find((p) => p.label === account.platform);
-  if (!platform) throw new Error(`Unknown platform: ${account.platform}`);
-  return { ...account, ...platform };
+  "Instagram",
+  "Twitter/X",
+  "TikTok",
+  "LinkedIn",
+  "YouTube",
+].map((label) => {
+  const platform = platforms.find((p) => p.label === label);
+  if (!platform) throw new Error(`Unknown platform: ${label}`);
+  return platform;
 });
 
 export default function ReadyCTA() {
@@ -77,7 +79,7 @@ export default function ReadyCTA() {
               <div className="absolute inset-x-5 top-1/2 -translate-y-1/2 rounded-card border bg-card p-4 shadow-2xl shadow-black/10 sm:inset-x-8 sm:p-5">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm leading-5 font-medium">New post</p>
-                  <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[0.6875rem] leading-4 font-medium text-primary">
+                  <span className={SOFT_CHIP}>
                     <HugeiconsIcon icon={Calendar03Icon} className="size-3" />
                     Today, 9:00 AM
                   </span>
@@ -94,14 +96,14 @@ export default function ReadyCTA() {
                   <ul className="flex items-center gap-1.5 sm:gap-2">
                     {accounts.map((account) => (
                       <li
-                        key={account.platform}
+                        key={account.label}
                         className="relative shrink-0"
-                        title={`Posting to ${account.platform}`}
+                        title={`Posting to ${account.label}`}
                       >
                         <Avatar className="size-7 sm:size-8">
-                          <AvatarImage src={account.avatar} alt="" />
+                          <AvatarImage src={AVATAR.src} alt="" />
                           <AvatarFallback className="text-[0.625rem] font-medium">
-                            {account.initials}
+                            {AVATAR.initials}
                           </AvatarFallback>
                         </Avatar>
                         <span

@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Reveal from "@/components/motion/Reveal";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
+import { BODY, CARD_PADDING, GRID_GAP, HEADER_GAP } from "./rhythm";
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
-import { BODY, CARD_PADDING, GRID_GAP, HEADER_GAP } from "./rhythm";
-import { cn } from "@/lib/utils";
 
 type Source = "x" | "producthunt";
 
@@ -102,16 +102,6 @@ const testimonials: Testimonial[] = [
     },
   },
   {
-    name: "David",
-    handle: "@ninthdensity",
-    text: "Finally, social media posting tool for the rest of us. Thanks Jack!",
-    highlight: "for the rest of us",
-    initials: "DA",
-    avatar: "/testimonials/david.webp",
-    source: "x",
-    url: "https://x.com/ninthdensity/status/1856817175295922573",
-  },
-  {
     name: "Julian",
     handle: "@BuiltByJulian",
     text: "post bridge is amazing, makes my life so much easier!",
@@ -132,14 +122,14 @@ const testimonials: Testimonial[] = [
     url: "https://www.producthunt.com/products/post-bridge?comment=4028700#post-bridge",
   },
   {
-    name: "Andrei Bogdan",
-    handle: "@TheAndreiBogdan",
-    text: "Amazing tool at an amazing price 🔥🔥",
-    highlight: "amazing price",
-    initials: "AB",
-    avatar: "/testimonials/andrei.webp",
+    name: "Dominick",
+    handle: "@dominickbdiaz",
+    text: "I wanted to say thank you for creating post-bridge. Your content studio has saved me WEEKS of time in literally less than a couple hours. This software is goated brotha.",
+    highlight: "saved me WEEKS of time",
+    initials: "DO",
+    avatar: "/testimonials/dominick.webp",
     source: "x",
-    url: "https://x.com/TheAndreiBogdan",
+    url: "https://x.com/dominickbdiaz",
   },
   {
     name: "Noah Solomon",
@@ -150,16 +140,6 @@ const testimonials: Testimonial[] = [
     avatar: "/testimonials/noah.webp",
     source: "producthunt",
     url: "https://www.producthunt.com/products/post-bridge/reviews",
-  },
-  {
-    name: "Fabian",
-    handle: "@fabianbuilds",
-    text: "Honestly postbridge has been such a life hack. Saves me at least 1h a day",
-    highlight: "Saves me at least 1h a day",
-    initials: "FA",
-    avatar: "/testimonials/fabian.webp",
-    source: "x",
-    url: "https://x.com/fabianbuilds/status/1932795886658019572",
   },
   {
     name: "Rahul Kahani",
@@ -182,16 +162,6 @@ const testimonials: Testimonial[] = [
     url: "https://x.com/fer_chvs/status/1851987537062986203",
   },
   {
-    name: "Yorgo Hoebeke",
-    handle: "@yorgohoebeke",
-    text: "Best price/quality of all platforms of this kind by far",
-    highlight: "Best price/quality",
-    initials: "YH",
-    avatar: "/testimonials/yorgo.webp",
-    source: "x",
-    url: "https://x.com/yorgohoebeke/status/1856770400803225686",
-  },
-  {
     name: "Soto Montero",
     handle: "@thesotomontero",
     text: "Time is money, and using post bridge daily has been saving me both for the last two weeks 👌",
@@ -202,24 +172,14 @@ const testimonials: Testimonial[] = [
     url: "https://x.com/thesotomontero/status/1856864768188969287",
   },
   {
-    name: "Dominick",
-    handle: "@dominickbdiaz",
-    text: "I wanted to say thank you for creating post-bridge. Your content studio has saved me WEEKS of time in literally less than a couple hours. This software is goated brotha.",
-    highlight: "saved me WEEKS of time",
-    initials: "DO",
-    avatar: "/testimonials/dominick.webp",
+    name: "Andrei Bogdan",
+    handle: "@TheAndreiBogdan",
+    text: "Amazing tool at an amazing price 🔥🔥",
+    highlight: "amazing price",
+    initials: "AB",
+    avatar: "/testimonials/andrei.webp",
     source: "x",
-    url: "https://x.com/dominickbdiaz",
-  },
-  {
-    name: "Paulius",
-    handle: "@0xPaulius",
-    text: "$9/month should not be legal for this level of app",
-    highlight: "$9/month",
-    initials: "PA",
-    avatar: "/testimonials/paulius.webp",
-    source: "x",
-    url: "https://x.com/0xPaulius/status/1856860177841983953",
+    url: "https://x.com/TheAndreiBogdan",
   },
   {
     name: "Cyril",

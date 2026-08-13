@@ -40,3 +40,7 @@ export const OVERLINE =
 
 /** Default paragraph size for body copy inside panels and cards. */
 export const BODY = "text-[0.9375rem] leading-7 text-pretty";
+
+/** Solid mint status chip used on floating product cards. */
+export const SOFT_CHIP =
+  "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-[0.6875rem] leading-4 font-medium text-primary";
