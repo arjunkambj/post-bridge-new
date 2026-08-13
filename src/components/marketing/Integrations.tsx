@@ -3,21 +3,18 @@ import { Button } from "@/components/ui/button";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import Reveal from "@/components/motion/Reveal";
+import { cn } from "@/lib/utils";
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
-
-const platforms = [
-  { name: "Twitter/X", icon: "simple-icons:x", color: "#000000" },
-  { name: "Instagram", icon: "simple-icons:instagram", color: "#E4405F" },
-  { name: "LinkedIn", icon: "simple-icons:linkedin", color: "#0A66C2" },
-  { name: "Facebook", icon: "simple-icons:facebook", color: "#1877F2" },
-  { name: "TikTok", icon: "simple-icons:tiktok", color: "#000000" },
-  { name: "YouTube", icon: "simple-icons:youtube", color: "#FF0000" },
-  { name: "Bluesky", icon: "simple-icons:bluesky", color: "#1185FE" },
-  { name: "Threads", icon: "simple-icons:threads", color: "#000000" },
-  { name: "Pinterest", icon: "simple-icons:pinterest", color: "#E60023" },
-  { name: "Google Business", icon: "simple-icons:google", color: "#4285F4" },
-];
+import { platforms } from "./platforms";
+import {
+  BODY,
+  CARD_PADDING,
+  EYEBROW,
+  GRID_GAP,
+  HEADER_GAP,
+  PANEL_HEADING,
+} from "./rhythm";
 
 export default function Integrations() {
   return (
@@ -28,7 +25,6 @@ export default function Integrations() {
           eyebrow="Integrations"
           title="Every platform."
           titleMuted="One place to post."
-          className="max-w-2xl"
         />
         <Button
           size="sm"
@@ -40,16 +36,27 @@ export default function Integrations() {
       </div>
 
       {/* Platform grid — color icons without bg, like hero; generous gaps */}
-      <div className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-20 md:grid-cols-5 md:gap-4 lg:mt-24">
+      <div
+        className={cn(
+          HEADER_GAP,
+          GRID_GAP,
+          "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5",
+        )}
+      >
         {platforms.map((p, idx) => (
-          <Reveal key={p.name} delay={(idx % 5) * 0.05} y={14}>
-            <div className="flex h-full flex-col items-center gap-3 rounded-card border-0 bg-secondary px-5 py-7 text-center shadow-none md:py-8">
+          <Reveal key={p.label} delay={(idx % 5) * 0.05}>
+            <div
+              className={cn(
+                "flex h-full flex-col items-center gap-3 rounded-card border-0 bg-secondary text-center shadow-none",
+                CARD_PADDING,
+              )}
+            >
               <Icon
                 icon={p.icon}
                 className="size-7"
                 style={{ color: p.color }}
               />
-              <span className="text-sm leading-5 font-medium">{p.name}</span>
+              <span className="text-sm leading-5 font-medium">{p.label}</span>
             </div>
           </Reveal>
         ))}
@@ -60,17 +67,19 @@ export default function Integrations() {
       <Reveal className="mt-3 md:mt-4">
         <div
           id="api"
-          className="flex scroll-mt-20 flex-col gap-6 rounded-card border-0 bg-secondary px-6 py-6 shadow-none md:flex-row md:items-center md:justify-between md:gap-10 md:px-8 md:py-7"
+          className={cn(
+            "flex scroll-mt-20 flex-col gap-6 rounded-card border-0 bg-secondary shadow-none md:flex-row md:items-center md:justify-between md:gap-10",
+            CARD_PADDING,
+            "md:p-8",
+          )}
         >
           <div className="max-w-lg">
-            <p className="flex items-center gap-2.5 text-sm leading-5 text-muted-foreground">
+            <p className={cn("flex items-center gap-2.5", EYEBROW)}>
               <span className="h-[5px] w-2.5 shrink-0 rounded-full bg-muted-foreground" />
               Developer API
             </p>
-            <h3 className="font-heading mt-3 text-[1.375rem] leading-[1.2] font-medium tracking-[-0.025em]">
-              Build with post bridge
-            </h3>
-            <p className="mt-2.5 text-[0.9375rem] leading-7 text-pretty text-muted-foreground">
+            <h3 className={`mt-3 ${PANEL_HEADING}`}>Build with post bridge</h3>
+            <p className={`mt-3 text-muted-foreground ${BODY}`}>
               Post from your own app — or straight from Claude over MCP.{" "}
               <span className="whitespace-nowrap">$5/mo, $50/yr</span> on any
               plan.

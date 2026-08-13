@@ -59,7 +59,7 @@ export default function Navbar() {
             <a
               key={l.label}
               href={l.href}
-              className="rounded-full px-3.5 py-2 text-sm leading-5 font-medium tracking-[-0.005em] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="rounded-full px-3.5 py-2 text-sm leading-5 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               {l.label}
             </a>

@@ -7,21 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Section from "./Section";
+import { PLATFORM_ICON, platforms } from "./platforms";
+import { OVERLINE } from "./rhythm";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-
-const platforms = [
-  { label: "X", icon: "simple-icons:x", color: "#000000" },
-  { label: "Instagram", icon: "simple-icons:instagram", color: "#E4405F" },
-  { label: "LinkedIn", icon: "simple-icons:linkedin", color: "#0A66C2" },
-  { label: "Facebook", icon: "simple-icons:facebook", color: "#1877F2" },
-  { label: "TikTok", icon: "simple-icons:tiktok", color: "#000000" },
-  { label: "YouTube", icon: "simple-icons:youtube", color: "#FF0000" },
-  { label: "Bluesky", icon: "simple-icons:bluesky", color: "#1185FE" },
-  { label: "Threads", icon: "simple-icons:threads", color: "#000000" },
-  { label: "Pinterest", icon: "simple-icons:pinterest", color: "#E60023" },
-  { label: "Google Business", icon: "simple-icons:google", color: "#4285F4" },
-];
 
 const agents = [
   { icon: "simple-icons:openai", color: "#412991", label: "OpenAI" },
@@ -47,10 +36,7 @@ export default function Hero() {
   };
 
   return (
-    <Section
-      className="overflow-hidden"
-      containerClassName="relative"
-    >
+    <Section className="overflow-hidden" containerClassName="relative">
       <motion.div
         initial="hidden"
         animate="show"
@@ -71,7 +57,7 @@ export default function Hero() {
             >
               <Icon
                 icon={p.icon}
-                className="size-[22px] md:size-6"
+                className={PLATFORM_ICON}
                 style={{ color: p.color }}
               />
             </span>
@@ -111,10 +97,13 @@ export default function Hero() {
           <span className="text-muted-foreground">.</span>
         </motion.p>
 
-        <motion.div variants={rise} className="mt-9 flex justify-center md:mt-10">
+        <motion.div
+          variants={rise}
+          className="mt-9 flex justify-center md:mt-10"
+        >
           <Button
             size="lg"
-            className="w-full rounded-full px-8 text-[0.9375rem] has-[svg]:gap-2 sm:w-auto [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
+            className="w-full rounded-full px-8 has-[svg]:gap-2 sm:w-auto [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
           >
             Try it for free
             <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
@@ -147,7 +136,11 @@ export default function Hero() {
               title={a.label}
               className="inline-flex cursor-pointer items-center justify-center opacity-80 transition-all duration-200 hover:scale-110 hover:opacity-100"
             >
-              <Icon icon={a.icon} className="size-4" style={{ color: a.color }} />
+              <Icon
+                icon={a.icon}
+                className="size-4"
+                style={{ color: a.color }}
+              />
             </span>
           ))}
         </motion.div>
@@ -193,11 +186,13 @@ export default function Hero() {
         initial={{ opacity: 0, y: reduceMotion ? 0 : 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
-        className="relative mx-auto mt-20 max-w-5xl md:mt-24 lg:mt-28 lg:max-w-[64rem] xl:mt-32 xl:max-w-[68rem]"
+        className="relative mx-auto mt-20 w-full md:mt-24 lg:mt-28 xl:mt-32"
       >
         {/* Art panel the frame sits on — a defined, saturated surface, distinct
-            from the soft page-wide wash behind it. */}
-        <div className="absolute -inset-x-4 -top-8 -bottom-8 overflow-hidden rounded-panel sm:-inset-x-8 sm:-top-10 md:-inset-x-12 md:-top-12 md:-bottom-8 lg:-inset-x-20 lg:-top-16 lg:-bottom-8 xl:-inset-x-28 xl:-top-20 xl:-bottom-10">
+            from the soft page-wide wash behind it. Pinned to the section's
+            content column so it lines up with every other panel on the page;
+            the frame of visible art comes from the card's own margins below. */}
+        <div className="absolute inset-x-0 -top-8 -bottom-8 overflow-hidden rounded-panel sm:-top-10 md:-top-12 lg:-top-16 xl:-top-20 xl:-bottom-10">
           <Image
             src="/hero-panel.png"
             alt=""
@@ -208,7 +203,9 @@ export default function Hero() {
           />
         </div>
 
-        <Card className="relative overflow-hidden rounded-card border-border/60 bg-card/95 p-1.5 shadow-[0_40px_90px_-50px_oklch(0_0_0/0.55)] backdrop-blur-sm md:rounded-panel md:p-2 lg:rounded-[1.75rem]">
+        {/* Margins step 16 → 32 → 48 → 64 → 80px, which is how much of the art
+            panel stays visible around the frame at each breakpoint. */}
+        <Card className="relative mx-4 overflow-hidden rounded-card border-border/60 bg-card/95 p-1.5 shadow-[0_40px_90px_-50px_oklch(0_0_0/0.55)] backdrop-blur-sm sm:mx-8 md:mx-12 md:rounded-panel md:p-2 lg:mx-16 lg:rounded-[1.75rem] xl:mx-20">
           <CardContent className="overflow-hidden rounded-[1.125rem] border border-border/60 bg-card p-0 md:rounded-[1.5rem]">
             {/* No browser chrome — the frame itself is the window, so the video
                 reads as product, not as a screenshot of a browser. */}
@@ -234,9 +231,9 @@ export default function Hero() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="mx-auto mt-20 max-w-5xl md:mt-24 lg:mt-16 xl:mt-20"
+        className="mx-auto mt-20 max-w-5xl md:mt-24 lg:mt-28 xl:mt-32"
       >
-        <p className="text-center text-[0.6875rem] leading-4 font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+        <p className={`text-center text-muted-foreground ${OVERLINE}`}>
           Featured on
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 opacity-60 grayscale sm:gap-x-10 md:gap-x-12 lg:gap-x-16">

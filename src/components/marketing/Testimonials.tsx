@@ -3,13 +3,21 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Reveal from "@/components/motion/Reveal";
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
+import { BODY, CARD_PADDING, GRID_GAP, HEADER_GAP } from "./rhythm";
 import { cn } from "@/lib/utils";
 
 type Source = "x" | "producthunt";
 
 type Media =
   | { kind: "image"; src: string; width: number; height: number; alt: string }
-  | { kind: "video"; src: string; poster: string; width: number; height: number; alt: string };
+  | {
+      kind: "video";
+      src: string;
+      poster: string;
+      width: number;
+      height: number;
+      alt: string;
+    };
 
 type Testimonial = {
   name: string;
@@ -298,16 +306,32 @@ function Mark({ children }: { children: React.ReactNode }) {
   );
 }
 
-function SourceIcon({ source, className }: { source: Source; className?: string }) {
+function SourceIcon({
+  source,
+  className,
+}: {
+  source: Source;
+  className?: string;
+}) {
   if (source === "producthunt") {
     return (
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={cn("text-[#DA552F]", className)}>
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden
+        className={cn("text-[#DA552F]", className)}
+      >
         <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0Zm1.6 14.4h-3.4V18H7.8V6h5.8a4.2 4.2 0 1 1 0 8.4Zm0-6H10.2V12h3.4a1.8 1.8 0 0 0 0-3.6Z" />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden
+      className={className}
+    >
       <path d="M18.9 3H21.8L14.3 11.5L23 21H16.9L12.2 14.9L6.8 21H3.9L12 11.9L3.7 3H9.9L14.1 8.6L18.9 3ZM17.9 19.2H19.5L8.9 4.7H7.1L17.9 19.2Z" />
     </svg>
   );
@@ -334,7 +358,10 @@ function Quote({ text, highlight }: { text: string; highlight?: string }) {
  */
 function MediaFrame({ media }: { media: Media }) {
   return (
-    <div className="relative w-full" style={{ aspectRatio: media.width / media.height }}>
+    <div
+      className="relative w-full"
+      style={{ aspectRatio: media.width / media.height }}
+    >
       {media.kind === "video" ? (
         <video
           className="absolute inset-0 size-full object-cover"
@@ -386,14 +413,13 @@ function Author({ t }: { t: Testimonial }) {
       </span>
 
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm leading-tight font-semibold tracking-[-0.01em] text-foreground">
+        <span className="block truncate text-sm leading-5 font-semibold text-foreground">
           {t.name}
         </span>
-        <span className="mt-1 block truncate text-xs leading-tight text-muted-foreground">
+        <span className="mt-0.5 block truncate text-xs leading-4 text-muted-foreground">
           {t.handle}
         </span>
       </span>
-
     </a>
   );
 }
@@ -404,12 +430,15 @@ function Card({ t }: { t: Testimonial }) {
       {/* Media leads the card, flush to its edges — the screenshot is the hook, the quote explains it */}
       {t.media ? <MediaFrame media={t.media} /> : null}
 
-      <div className="flex flex-1 flex-col p-6">
-        <span aria-hidden className="select-none font-heading text-[42px] font-bold leading-none tracking-[-0.04em] text-primary">
+      <div className={cn("flex flex-1 flex-col", CARD_PADDING)}>
+        <span
+          aria-hidden
+          className="select-none font-heading text-[42px] font-bold leading-none tracking-[-0.04em] text-primary"
+        >
           “
         </span>
 
-        <p className="mt-3 text-[15px] leading-[1.7] tracking-[-0.015em] text-foreground">
+        <p className={`mt-3 text-foreground ${BODY}`}>
           <Quote text={t.text} highlight={t.highlight} />
         </p>
 
@@ -427,7 +456,7 @@ function Card({ t }: { t: Testimonial }) {
 // Measured at the lg breakpoint: ~390px card, ~44 characters per line of quote.
 const CARD_WIDTH = 390;
 const CHARS_PER_LINE = 44;
-const LINE_HEIGHT = 25.5;
+const LINE_HEIGHT = 28; // 0.9375rem/leading-7, the page's body copy step
 const CARD_CHROME = 190; // padding, quote glyph, divider, author row
 
 /** Rough rendered height, only ever compared against other cards. */
@@ -451,23 +480,46 @@ export default function Testimonials() {
 
   return (
     <Section id="reviews" className="relative">
-      <SectionHeader eyebrow="Testimonials" title="Loved by 1,405 users." titleMuted="Here's what they say." />
+      <SectionHeader
+        eyebrow="Testimonials"
+        title="Loved by 1,405 users."
+        titleMuted="Here's what they say."
+      />
 
       {/* Mobile / tablet: keep masonry columns for tight packing */}
-      <div className="mt-10 columns-1 gap-3 space-y-3 md:mt-12 md:columns-2 md:gap-4 md:space-y-4 lg:hidden">
+      <div
+        className={cn(
+          HEADER_GAP,
+          GRID_GAP,
+          "columns-1 space-y-3 md:columns-2 md:space-y-4 lg:hidden",
+        )}
+      >
         {testimonials.map((t, idx) => (
-          <Reveal key={`${t.name}-${t.handle}`} delay={(idx % 3) * 0.06} y={14} className="break-inside-avoid">
+          <Reveal
+            key={`${t.name}-${t.handle}`}
+            delay={(idx % 3) * 0.06}
+            className="break-inside-avoid"
+          >
             <Card t={t} />
           </Reveal>
         ))}
       </div>
 
       {/* Desktop: 3-column grid with middle column offset lower — space/UX only, no color change */}
-      <div className="mt-10 hidden gap-4 lg:mt-12 lg:grid lg:grid-cols-3 lg:items-start">
+      <div
+        className={cn(
+          HEADER_GAP,
+          GRID_GAP,
+          "hidden lg:grid lg:grid-cols-3 lg:items-start",
+        )}
+      >
         {cols.map((col, colIdx) => (
-          <div key={colIdx} className={cn("flex flex-col gap-4", colIdx === 1 && "lg:mt-8")}>
+          <div
+            key={colIdx}
+            className={cn("flex flex-col", GRID_GAP, colIdx === 1 && "lg:mt-8")}
+          >
             {col.map((t, idx) => (
-              <Reveal key={`${t.name}-${t.handle}`} delay={(idx % 3) * 0.06} y={14}>
+              <Reveal key={`${t.name}-${t.handle}`} delay={(idx % 3) * 0.06}>
                 <Card t={t} />
               </Reveal>
             ))}

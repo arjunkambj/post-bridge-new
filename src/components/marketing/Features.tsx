@@ -1,8 +1,17 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import Reveal from "@/components/motion/Reveal";
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
+import {
+  BODY,
+  EYEBROW,
+  HEADER_GAP,
+  PANEL_HEADING,
+  PANEL_MEDIA,
+  PANEL_PADDING,
+} from "./rhythm";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 
@@ -50,26 +59,24 @@ export default function Features() {
         titleMuted="With us it takes 30 seconds."
       />
 
-      <div className="mt-16 space-y-12 md:mt-20 md:space-y-16 lg:mt-24 lg:space-y-20">
+      <div className={`${HEADER_GAP} space-y-12 md:space-y-16`}>
         {blocks.map((b, idx) => (
           <Reveal key={b.title}>
             <div className="overflow-hidden rounded-panel bg-secondary p-2 sm:p-3">
               <div className="grid items-center overflow-hidden rounded-card bg-secondary md:grid-cols-2">
                 {/* Text — mirrors ReadyCTA copy column */}
                 <div
-                  className={
-                    idx % 2 === 1
-                      ? "flex flex-col px-6 py-8 sm:px-8 md:order-2 md:px-9 md:py-9 lg:px-10 lg:py-10"
-                      : "flex flex-col px-6 py-8 sm:px-8 md:px-9 md:py-9 lg:px-10 lg:py-10"
-                  }
+                  className={cn(
+                    "flex flex-col",
+                    PANEL_PADDING,
+                    idx % 2 === 1 && "md:order-2",
+                  )}
                 >
-                  <p className="text-sm leading-5 font-medium text-muted-foreground">
-                    {b.eyebrow}
-                  </p>
-                  <h3 className="font-heading mt-3 text-[1.375rem] leading-[1.2] font-medium tracking-[-0.025em] text-balance md:text-[1.625rem]">
-                    {b.title}
-                  </h3>
-                  <p className="mt-4 max-w-prose text-[0.9375rem] leading-7 text-pretty text-muted-foreground">
+                  <p className={EYEBROW}>{b.eyebrow}</p>
+                  <h3 className={`mt-3 ${PANEL_HEADING}`}>{b.title}</h3>
+                  <p
+                    className={`mt-3 max-w-prose text-muted-foreground ${BODY}`}
+                  >
                     {b.desc}
                   </p>
                   <div className="mt-7 flex flex-wrap gap-3">
@@ -94,7 +101,11 @@ export default function Features() {
                 </div>
 
                 {/* Painterly panel — outer p-2 provides the gutter like founder note */}
-                <div className="relative h-full min-h-[280px] overflow-hidden bg-muted sm:min-h-[340px] md:min-h-[420px] lg:min-h-[480px]"
+                <div
+                  className={cn(
+                    "relative h-full overflow-hidden bg-muted",
+                    PANEL_MEDIA,
+                  )}
                 >
                   <Image
                     src={b.image}

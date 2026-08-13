@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/motion/Reveal";
+import { cn } from "@/lib/utils";
 import Section from "./Section";
+import { BODY, PANEL_MEDIA, PANEL_PADDING } from "./rhythm";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowRight01Icon,
@@ -26,29 +28,39 @@ const accounts = [
 export default function ReadyCTA() {
   return (
     <Section>
-      <Reveal className="mt-16 md:mt-20 lg:mt-24">
+      {/* No SectionHeader above this one, so the Section's own padding is the
+          only top spacing it needs. */}
+      <Reveal>
         <div className="overflow-hidden rounded-panel bg-secondary p-2 sm:p-3">
           <div className="grid items-center overflow-hidden rounded-card bg-secondary md:grid-cols-2">
             {/* Copy — same padding as founder note */}
-            <div className="flex flex-col px-6 py-8 sm:px-8 md:px-9 md:py-9 lg:px-10 lg:py-10">
+            <div className={cn("flex flex-col", PANEL_PADDING)}>
               <h2 className="font-heading text-[1.875rem] leading-[1.08] font-medium tracking-[-0.032em] text-balance sm:text-[2.25rem] md:text-[2.5rem] md:leading-[1.06] lg:text-[2.75rem]">
                 Give your mornings
                 <span className="block font-normal text-muted-foreground">
                   back to yourself.
                 </span>
               </h2>
-              <p className="mt-5 max-w-sm text-[0.9375rem] leading-7 text-pretty text-muted-foreground">
+              <p className={`mt-5 max-w-sm text-muted-foreground ${BODY}`}>
                 Join thousands of busy founders who save hours every week with
                 post bridge. Start your free trial today.
               </p>
-              <Button size="lg" className="mt-8 rounded-full px-8 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5">
+              <Button
+                size="lg"
+                className="mt-8 rounded-full px-8 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
+              >
                 Try for free
                 <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
               </Button>
             </div>
 
             {/* Painterly panel — same inset logic as founder note (outer p-2 + inner rounded-card) */}
-            <div className="relative h-full min-h-[280px] overflow-hidden bg-muted sm:min-h-[340px] md:min-h-[420px] lg:min-h-[480px]">
+            <div
+              className={cn(
+                "relative h-full overflow-hidden bg-muted",
+                PANEL_MEDIA,
+              )}
+            >
               <Image
                 src="/cta-meadow.png"
                 alt=""

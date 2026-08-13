@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { BODY, EYEBROW } from "./rhythm";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -45,7 +46,8 @@ export default function SectionHeader({
           not an accent, so it stays out of the headline's way. */}
       <p
         className={cn(
-          "flex items-center gap-2.5 text-sm leading-5 text-muted-foreground",
+          "flex items-center gap-2.5",
+          EYEBROW,
           centered && "justify-center",
         )}
       >
@@ -67,7 +69,8 @@ export default function SectionHeader({
       {description && (
         <p
           className={cn(
-            "mt-5 text-[0.9375rem] leading-7 text-pretty text-muted-foreground md:text-base md:leading-8",
+            BODY,
+            "mt-5 text-muted-foreground md:text-base md:leading-8",
             // Left-aligned headers get a shorter measure; centered ones already
             // inherit the wrapper's max-w-2xl.
             !centered && "max-w-xl",
