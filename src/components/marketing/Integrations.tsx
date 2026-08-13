@@ -1,6 +1,5 @@
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import Reveal from "@/components/motion/Reveal";
@@ -56,26 +55,25 @@ export default function Integrations() {
         ))}
       </div>
 
-      {/* Developer API — more breathing room, same CTA language, wider gap to grid */}
-      <Reveal className="mt-8 md:mt-10">
+      {/* Developer API — reads as the grid's last row rather than a separate
+          slab: same fill, same radius, same gap as the tiles above it. */}
+      <Reveal className="mt-3 md:mt-4">
         <div
           id="api"
-          className="flex scroll-mt-20 flex-col gap-8 rounded-panel border-0 bg-secondary p-7 shadow-none md:flex-row md:items-center md:justify-between md:gap-10 md:p-10 lg:gap-12"
+          className="flex scroll-mt-20 flex-col gap-6 rounded-card border-0 bg-secondary px-6 py-6 shadow-none md:flex-row md:items-center md:justify-between md:gap-10 md:px-8 md:py-7"
         >
-          <div className="max-w-xl">
-            <Badge variant="secondary" className="rounded-full bg-card">
+          <div className="max-w-lg">
+            <p className="flex items-center gap-2.5 text-sm leading-5 text-muted-foreground">
+              <span className="h-[5px] w-2.5 shrink-0 rounded-full bg-muted-foreground" />
               Developer API
-            </Badge>
-            <h3 className="font-heading mt-4 text-[1.375rem] leading-[1.2] font-medium tracking-[-0.025em]">
+            </p>
+            <h3 className="font-heading mt-3 text-[1.375rem] leading-[1.2] font-medium tracking-[-0.025em]">
               Build with post bridge
             </h3>
-            <p className="mt-4 text-[0.9375rem] leading-7 text-pretty text-muted-foreground">
-              Integrate multi-platform posting into your apps and workflows, or
-              use MCP to manage posts directly from AI assistants like Claude.
-              Perfect for agencies, custom tools, and automation.
-            </p>
-            <p className="mt-3 text-[0.8125rem] leading-5 font-medium text-muted-foreground">
-              $5/month or $50/year • Requires active subscription
+            <p className="mt-2.5 text-[0.9375rem] leading-7 text-pretty text-muted-foreground">
+              Post from your own app — or straight from Claude over MCP.{" "}
+              <span className="whitespace-nowrap">$5/mo, $50/yr</span> on any
+              plan.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
@@ -86,7 +84,11 @@ export default function Integrations() {
               View API Docs
               <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
             </Button>
-            <Button variant="outline" size="sm" className="rounded-full bg-card">
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-full bg-card"
+            >
               Get API Keys
             </Button>
           </div>
