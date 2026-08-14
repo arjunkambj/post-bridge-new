@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { platforms } from "./platforms";
 import {
+  ART_FILTER,
   BODY,
   HEADER_GAP,
   OVERLINE,
@@ -332,7 +333,7 @@ function StickyFeatureCard({
               alt=""
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-center [filter:hue-rotate(-42deg)_saturate(0.55)_brightness(1.04)]"
+              className={ART_FILTER}
             />
             <FeaturePreview kind={block.preview} />
           </div>

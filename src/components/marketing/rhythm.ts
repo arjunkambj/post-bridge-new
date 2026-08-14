@@ -27,6 +27,13 @@ export const PANEL_PADDING =
 export const PANEL_MEDIA =
   "min-h-[280px] sm:min-h-[340px] md:min-h-[420px] lg:min-h-[480px]";
 
+/**
+ * Color grade for painterly art. Source florals sit too cyan for the
+ * brand; this rotates them toward emerald without washing them out.
+ */
+export const ART_FILTER =
+  "object-cover object-center [filter:hue-rotate(-34deg)_saturate(0.82)_brightness(1.02)_contrast(1.05)]";
+
 /** Heading inside a panel — one step below `SectionHeader`'s h2. */
 export const PANEL_HEADING =
   "font-heading text-[1.375rem] leading-[1.2] font-medium tracking-[-0.025em] text-balance md:text-[1.625rem]";

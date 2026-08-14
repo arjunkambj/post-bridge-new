@@ -7,7 +7,13 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { platforms } from "./platforms";
-import { BODY, PANEL_MEDIA, PANEL_PADDING, SOFT_CHIP } from "./rhythm";
+import {
+  ART_FILTER,
+  BODY,
+  PANEL_MEDIA,
+  PANEL_PADDING,
+  SOFT_CHIP,
+} from "./rhythm";
 import Section from "./Section";
 
 /**
@@ -71,7 +77,7 @@ export default function ReadyCTA() {
                 alt=""
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-center [filter:hue-rotate(-42deg)_saturate(0.55)_brightness(1.04)]"
+                className={ART_FILTER}
               />
 
               {/* Inset on both sides: the panel above clips overflow, so a card

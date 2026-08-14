@@ -17,8 +17,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { PLATFORM_ICON, platforms } from "./platforms";
-import { OVERLINE } from "./rhythm";
+import { ART_FILTER, OVERLINE } from "./rhythm";
 import Section from "./Section";
+import VideoPlayer from "./VideoPlayer";
 
 const agents = [
   { icon: "simple-icons:openai", color: "#412991", label: "OpenAI" },
@@ -221,27 +222,23 @@ export default function Hero() {
             fill
             priority
             sizes="(max-width: 1280px) 100vw, 1200px"
-            className="object-cover object-center [filter:hue-rotate(-42deg)_saturate(0.55)_brightness(1.04)]"
+            className={ART_FILTER}
           />
         </div>
 
         {/* Margins step 16 → 32 → 48 → 64 → 80px, which is how much of the art
             panel stays visible around the frame at each breakpoint. */}
-        <Card className="relative mx-4 min-w-0 overflow-hidden rounded-card border-border/60 bg-card/95 p-1.5 shadow-[0_40px_90px_-50px_oklch(0_0_0/0.55)] backdrop-blur-sm sm:mx-8 md:mx-12 md:rounded-panel md:p-2 lg:mx-16 lg:rounded-[1.75rem] xl:mx-20">
-          <CardContent className="overflow-hidden rounded-[1.125rem] border border-border/60 bg-card p-0 md:rounded-[1.5rem]">
-            {/* No browser chrome — the frame itself is the window, so the video
-                reads as product, not as a screenshot of a browser. */}
-            <div className="bg-black">
-              <div className="relative aspect-video w-full">
-                <iframe
-                  className="absolute inset-0 h-full w-full"
-                  src="https://www.youtube.com/embed/FR5e4r_QYfA?rel=0&modestbranding=1"
-                  title="Post Bridge demo"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                />
-              </div>
+        <Card className="relative mx-4 min-w-0 overflow-hidden rounded-card bg-card border border-border/50 backdrop-blue-md p-1.5  sm:mx-8 md:mx-12 md:rounded-panel md:p-2 lg:mx-16 lg:rounded-[1.75rem] xl:mx-20">
+          <CardContent className="overflow-hidden rounded-[1.125rem]  border border-border/50 bg-card p-0 md:rounded-[1.5rem]">
+            <div className="relative aspect-video w-full">
+              <VideoPlayer
+                src="/hero.mp4"
+                poster="/hero-poster.jpg"
+                type="video/mp4"
+                label="Post Bridge demo"
+                fit="cover"
+                className="[&>video]:top-[-0.6%] [&>video]:h-[100.6%]"
+              />
             </div>
           </CardContent>
         </Card>

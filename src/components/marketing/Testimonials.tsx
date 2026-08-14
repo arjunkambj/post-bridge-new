@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { BODY, CARD_PADDING, GRID_GAP, HEADER_GAP } from "./rhythm";
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
+import VideoPlayer from "./VideoPlayer";
 
 type Source = "x" | "producthunt";
 
@@ -325,16 +326,7 @@ function MediaFrame({ media }: { media: Media }) {
       style={{ aspectRatio: media.width / media.height }}
     >
       {media.kind === "video" ? (
-        <video
-          className="absolute inset-0 size-full object-cover"
-          poster={media.poster}
-          preload="none"
-          controls
-          playsInline
-          aria-label={media.alt}
-        >
-          <source src={media.src} type="video/mp4" />
-        </video>
+        <VideoPlayer src={media.src} poster={media.poster} label={media.alt} />
       ) : (
         <Image
           src={media.src}
