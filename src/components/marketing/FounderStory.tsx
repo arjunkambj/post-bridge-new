@@ -17,10 +17,9 @@ export default function FounderStory() {
       {/* Both outer and inner use bg-secondary so no color split — just the
           rounded inset. Shell radius is the page's panel size. */}
       <Reveal className={HEADER_GAP}>
-        <div className="overflow-hidden rounded-panel bg-secondary p-2 sm:p-3">
-          <div className="grid overflow-hidden rounded-card bg-secondary md:grid-cols-[380px_1fr] lg:grid-cols-[440px_1fr]">
-            {/* Left — founder media, no play affordance */}
-            <div className="relative overflow-hidden bg-muted">
+        <div className="grid overflow-hidden rounded-panel bg-secondary md:grid-cols-[380px_1fr] lg:grid-cols-[440px_1fr]">
+          {/* Left — founder media, no play affordance */}
+          <div className="relative overflow-hidden bg-muted">
               <img
                 src="/jack-avatar.jpg"
                 alt="Jack, founder of Post Bridge"
@@ -80,7 +79,6 @@ export default function FounderStory() {
               </div>
             </div>
           </div>
-        </div>
       </Reveal>
     </Section>
   );

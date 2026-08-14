@@ -135,7 +135,7 @@ function PlatformMarks({ labels }: { labels: readonly string[] }) {
 
 function FeatureCard({ children }: { children: React.ReactNode }) {
   return (
-    <div className="absolute inset-x-5 top-1/2 -translate-y-1/2 rounded-card border bg-card p-4 shadow-2xl shadow-black/10 sm:inset-x-8 sm:p-5">
+    <div className="absolute inset-x-5 top-1/2 -translate-y-1/2 scale-[0.90] rounded-card border bg-card p-4 shadow-2xl shadow-black/10 sm:inset-x-8 sm:p-5">
       {children}
     </div>
   );
@@ -276,74 +276,72 @@ function StickyFeatureCard({
       ref={ref}
       className="sticky"
       style={{
-        top: `calc(5.75rem + ${index * 0.85}rem)`,
+        top: `calc(5.75rem + ${index * 1.0}rem)`,
         zIndex: index + 1,
       }}
     >
       <motion.div
         style={{ scale, transformOrigin: "top center" }}
         className={cn(
-          "overflow-hidden rounded-panel bg-secondary p-2 sm:p-3",
-          index < total - 1 && "mb-6 md:mb-8",
+          "relative grid items-center overflow-hidden rounded-panel bg-secondary md:grid-cols-2",
+          index < total - 1 && "mb-6 md:mb-10 lg:mb-14",
         )}
       >
-        <div className="relative grid items-center overflow-hidden rounded-card bg-secondary md:grid-cols-2">
-          <div
-            className={cn(
-              "flex min-w-0 flex-col",
-              PANEL_PADDING,
-              index % 2 === 1 && "md:order-2",
-            )}
-          >
-            <p className={`text-muted-foreground ${OVERLINE}`}>
-              {block.eyebrow}
-            </p>
-            <h3 className="font-heading mt-3 text-[1.75rem] leading-[1.12] font-medium tracking-[-0.03em] text-balance md:text-[2rem] md:leading-[1.1]">
-              {block.title}
-            </h3>
-            <p className={`mt-4 max-w-[54ch] text-muted-foreground ${BODY}`}>
-              {block.desc}
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button
-                size="sm"
-                className="rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
-              >
-                {block.ctaPrimary}
-                <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="rounded-full bg-card"
-              >
-                {block.ctaSecondary}
-              </Button>
-            </div>
+        <div
+          className={cn(
+            "flex min-w-0 flex-col",
+            PANEL_PADDING,
+            index % 2 === 1 && "md:order-2",
+          )}
+        >
+          <p className={`text-muted-foreground ${OVERLINE}`}>
+            {block.eyebrow}
+          </p>
+          <h3 className="font-heading mt-3 text-[1.75rem] leading-[1.12] font-medium tracking-[-0.03em] text-balance md:text-[2rem] md:leading-[1.1]">
+            {block.title}
+          </h3>
+          <p className={`mt-4 max-w-[54ch] text-muted-foreground ${BODY}`}>
+            {block.desc}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button
+              size="sm"
+              className="rounded-full [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
+            >
+              {block.ctaPrimary}
+              <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-full bg-card"
+            >
+              {block.ctaSecondary}
+            </Button>
           </div>
-
-          <div
-            className={cn(
-              "relative h-full overflow-hidden bg-muted",
-              PANEL_MEDIA,
-            )}
-          >
-            <Image
-              src={block.art}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className={ART_FILTER}
-            />
-            <FeaturePreview kind={block.preview} />
-          </div>
-
-          <motion.div
-            aria-hidden
-            style={{ opacity: overlay }}
-            className="pointer-events-none absolute inset-0 bg-background"
-          />
         </div>
+
+        <div
+          className={cn(
+            "relative h-full overflow-hidden bg-muted",
+            PANEL_MEDIA,
+          )}
+        >
+          <Image
+            src={block.art}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className={ART_FILTER}
+          />
+          <FeaturePreview kind={block.preview} />
+        </div>
+
+        <motion.div
+          aria-hidden
+          style={{ opacity: overlay }}
+          className="pointer-events-none absolute inset-0 bg-background"
+        />
       </motion.div>
     </article>
   );

@@ -42,93 +42,91 @@ export default function ReadyCTA() {
       {/* No SectionHeader above this one, so the Section's own padding is the
           only top spacing it needs. */}
       <Reveal>
-        <div className="overflow-hidden rounded-panel bg-secondary p-2 sm:p-3">
-          <div className="grid items-center overflow-hidden rounded-card bg-secondary md:grid-cols-2">
-            {/* Copy — same padding as founder note */}
-            <div className={cn("flex flex-col", PANEL_PADDING)}>
-              <h2 className="font-heading text-[1.875rem] leading-[1.08] font-medium tracking-[-0.032em] text-balance sm:text-[2.25rem] md:text-[2.5rem] md:leading-[1.06] lg:text-[2.75rem]">
-                Give your mornings
-                <span className="block font-normal text-muted-foreground">
-                  back to yourself.
-                </span>
-              </h2>
-              <p className={`mt-5 max-w-sm text-muted-foreground ${BODY}`}>
-                Join thousands of busy founders who save hours every week with
-                post bridge. Start your free trial today.
-              </p>
-              <Button
-                size="lg"
-                className="mt-8 rounded-full px-8 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
-              >
-                Try for free
-                <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
-              </Button>
-            </div>
-
-            {/* Painterly panel — same inset logic as founder note (outer p-2 + inner rounded-card) */}
-            <div
-              className={cn(
-                "relative h-full overflow-hidden bg-muted",
-                PANEL_MEDIA,
-              )}
+        <div className="grid items-center overflow-hidden rounded-panel bg-secondary md:grid-cols-2">
+          {/* Copy — same padding as founder note */}
+          <div className={cn("flex flex-col", PANEL_PADDING)}>
+            <h2 className="font-heading text-[1.875rem] leading-[1.08] font-medium tracking-[-0.032em] text-balance sm:text-[2.25rem] md:text-[2.5rem] md:leading-[1.06] lg:text-[2.75rem]">
+              Give your mornings
+              <span className="block font-normal text-muted-foreground">
+                back to yourself.
+              </span>
+            </h2>
+            <p className={`mt-5 max-w-sm text-muted-foreground ${BODY}`}>
+              Join thousands of busy founders who save hours every week with
+              post bridge. Start your free trial today.
+            </p>
+            <Button
+              size="lg"
+              className="mt-8 rounded-full px-8 [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5"
             >
-              <Image
-                src="/cta-meadow.png"
-                alt=""
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className={ART_FILTER}
-              />
+              Try for free
+              <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
+            </Button>
+          </div>
 
-              {/* Inset on both sides: the panel above clips overflow, so a card
-                  that overhangs the edge gets its right-hand content cut off. */}
-              <div className="absolute inset-x-5 top-1/2 -translate-y-1/2 rounded-card border bg-card p-4 shadow-2xl shadow-black/10 sm:inset-x-8 sm:p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm leading-5 font-medium">New post</p>
-                  <span className={SOFT_CHIP}>
-                    <HugeiconsIcon icon={Calendar03Icon} className="size-3" />
-                    Today, 9:00 AM
-                  </span>
-                </div>
+          {/* Painterly panel — artwork fills right side flush */}
+          <div
+            className={cn(
+              "relative h-full overflow-hidden bg-muted",
+              PANEL_MEDIA,
+            )}
+          >
+            <Image
+              src="/cta-meadow.png"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className={ART_FILTER}
+            />
 
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                  Shipped the thing we&apos;ve been teasing for a month. Full
-                  write-up in the replies 👇
-                </p>
+            {/* Inset on both sides: the panel above clips overflow, so a card
+                that overhangs the edge gets its right-hand content cut off. */}
+            <div className="absolute inset-x-5 top-1/2 -translate-y-1/2 scale-[0.90] rounded-card border bg-card p-4 shadow-2xl shadow-black/10 sm:inset-x-8 sm:p-5">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm leading-5 font-medium">New post</p>
+                <span className={SOFT_CHIP}>
+                  <HugeiconsIcon icon={Calendar03Icon} className="size-3" />
+                  Today, 9:00 AM
+                </span>
+              </div>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t pt-4">
-                  {/* Not overlapped — each avatar carries a badge, and an
-                      overlap would hide the badge underneath the next one. */}
-                  <ul className="flex items-center gap-1.5 sm:gap-2">
-                    {accounts.map((account) => (
-                      <li
-                        key={account.label}
-                        className="relative shrink-0"
-                        title={`Posting to ${account.label}`}
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                Shipped the thing we&apos;ve been teasing for a month. Full
+                write-up in the replies 👇
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t pt-4">
+                {/* Not overlapped — each avatar carries a badge, and an
+                    overlap would hide the badge underneath the next one. */}
+                <ul className="flex items-center gap-1.5 sm:gap-2">
+                  {accounts.map((account) => (
+                    <li
+                      key={account.label}
+                      className="relative shrink-0"
+                      title={`Posting to ${account.label}`}
+                    >
+                      <Avatar className="size-7 sm:size-8">
+                        <AvatarImage src={AVATAR.src} alt="" />
+                        <AvatarFallback className="text-[0.625rem] font-medium">
+                          {AVATAR.initials}
+                        </AvatarFallback>
+                      </Avatar>
+                      <span
+                        aria-hidden
+                        className="absolute -right-1 -bottom-1 grid size-[15px] place-items-center rounded-full bg-card ring-2 ring-card sm:size-4"
                       >
-                        <Avatar className="size-7 sm:size-8">
-                          <AvatarImage src={AVATAR.src} alt="" />
-                          <AvatarFallback className="text-[0.625rem] font-medium">
-                            {AVATAR.initials}
-                          </AvatarFallback>
-                        </Avatar>
-                        <span
-                          aria-hidden
-                          className="absolute -right-1 -bottom-1 grid size-[15px] place-items-center rounded-full bg-card ring-2 ring-card sm:size-4"
-                        >
-                          <Icon
-                            icon={account.icon}
-                            className="size-2 sm:size-[9px]"
-                            style={{ color: account.color }}
-                          />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <span className="text-xs leading-4 text-muted-foreground">
-                    {accounts.length} accounts
-                  </span>
-                </div>
+                        <Icon
+                          icon={account.icon}
+                          className="size-2 sm:size-[9px]"
+                          style={{ color: account.color }}
+                        />
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <span className="text-xs leading-4 text-muted-foreground">
+                  {accounts.length} accounts
+                </span>
               </div>
             </div>
           </div>
