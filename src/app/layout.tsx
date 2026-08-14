@@ -27,9 +27,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${inter.variable} ${instrumentSans.variable}`}
+      className={`h-full max-w-full antialiased ${inter.variable} ${instrumentSans.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-background font-sans text-foreground">{children}</body>
+      <body className="flex min-h-full w-full max-w-full min-w-0 flex-col overflow-x-clip bg-background font-sans text-foreground">
+        {children}
+      </body>
     </html>
   );
 }

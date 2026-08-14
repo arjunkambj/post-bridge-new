@@ -289,7 +289,7 @@ function StickyFeatureCard({
         <div className="relative grid items-center overflow-hidden rounded-card bg-secondary md:grid-cols-2">
           <div
             className={cn(
-              "flex flex-col",
+              "flex min-w-0 flex-col",
               PANEL_PADDING,
               index % 2 === 1 && "md:order-2",
             )}

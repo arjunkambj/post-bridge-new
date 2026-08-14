@@ -13,7 +13,7 @@ export default function MarketingPage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="min-w-0">
         <Hero />
         <Features />
         <Testimonials />

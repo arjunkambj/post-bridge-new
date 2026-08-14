@@ -35,7 +35,7 @@ export default function Navbar() {
   });
 
   return (
-    <header className="pointer-events-none sticky top-0 z-50 flex h-20 w-full items-center px-4 sm:px-5 lg:px-6">
+    <header className="pointer-events-none sticky top-0 z-50 flex h-20 w-full min-w-0 items-center px-4 sm:px-5 lg:px-6">
       <motion.div
         initial={false}
         animate={{
@@ -102,6 +102,7 @@ export default function Navbar() {
                 {links.map((l) => (
                   <SheetClose
                     key={l.label}
+                    nativeButton={false}
                     render={
                       <a
                         href={l.href}

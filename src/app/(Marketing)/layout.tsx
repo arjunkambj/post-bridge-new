@@ -8,8 +8,10 @@ export default function MarketingLayout({
 }) {
   return (
     <LenisProvider>
-      <ScrollProgress />
-      {children}
+      <div className="w-full max-w-full min-w-0 overflow-x-clip">
+        <ScrollProgress />
+        {children}
+      </div>
     </LenisProvider>
   );
 }

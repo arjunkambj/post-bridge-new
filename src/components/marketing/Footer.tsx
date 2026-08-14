@@ -91,7 +91,7 @@ const sections: { title: string; links: FooterLink[] }[] = [
 
 export default function Footer() {
   return (
-    <footer id="tools" className="scroll-mt-20 border-t bg-background">
+    <footer id="tools" className="min-w-0 scroll-mt-20 border-t bg-background">
       {/* Same gutters as Section, and the section padding scale one step down —
           the footer closes the page, it doesn't open a new one. */}
       <div className="mx-auto w-full max-w-7xl px-5 pt-16 pb-12 sm:px-6 md:pt-20 lg:px-8 lg:pt-24">

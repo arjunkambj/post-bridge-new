@@ -60,7 +60,7 @@ export default function Hero() {
         initial="hidden"
         animate="show"
         variants={stack}
-        className="relative mx-auto max-w-5xl text-center"
+        className="relative mx-auto w-full min-w-0 max-w-5xl text-center"
       >
         {/* Platform icons — flat, no card/border, like legacy header strip */}
         <motion.div
@@ -83,15 +83,16 @@ export default function Hero() {
           ))}
         </motion.div>
 
-        {/* Headline — one tracking value, tight leading that opens up slightly
-            at display sizes so the two lines read as a single block. */}
+        {/* Headline — same display type as before. min-w-0 lets the first line
+            wrap on a phone instead of clipping; sm+ still locks the second
+            line so desktop is unchanged. */}
         <motion.h1
           variants={rise}
-          className="font-heading mx-auto mt-6 max-w-4xl text-[2.375rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-foreground sm:text-[3rem] md:mt-7 md:max-w-none md:text-[3.5rem] md:leading-[1.02] lg:text-[4rem] xl:text-[4.375rem]"
+          className="font-heading mx-auto mt-6 w-full min-w-0 max-w-4xl text-[2.375rem] leading-[1.04] font-semibold tracking-[-0.035em] text-pretty text-foreground sm:text-[3rem] sm:text-balance md:mt-7 md:max-w-none md:text-[3.5rem] md:leading-[1.02] lg:text-[4rem] xl:text-[4.375rem]"
         >
           Post to all your social
           <span className="block sm:whitespace-nowrap">
-            <span className="text-foreground">accounts</span>{" "}
+            <span className="text-muted-foreground font-normal">accounts</span>{" "}
             <span className="font-normal text-muted-foreground">
               from one dashboard
             </span>
@@ -100,12 +101,12 @@ export default function Hero() {
 
         <motion.p
           variants={rise}
-          className="mx-auto mt-5 flex max-w-xl flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-[1.0625rem] leading-8 text-pretty text-muted-foreground md:mt-6 md:text-[1.125rem]"
+          className="mx-auto mt-5 max-w-xl text-[1.0625rem] leading-8 text-pretty text-muted-foreground md:mt-6 md:text-[1.125rem]"
         >
-          <span>easy to use, fairly priced, with human support from</span>
+          easy to use, fairly priced, with human support from{" "}
           <a
             href="#founder-story"
-            className="inline-flex items-center gap-2 font-medium text-foreground underline decoration-foreground/20 underline-offset-4 transition-colors hover:decoration-foreground"
+            className="inline-flex items-center gap-2 align-middle font-medium text-foreground underline decoration-foreground/20 underline-offset-4 transition-colors hover:decoration-foreground"
           >
             jack
             <Avatar className="size-7 border border-border shadow-sm">
@@ -113,7 +114,7 @@ export default function Hero() {
               <AvatarFallback className="text-[10px]">JF</AvatarFallback>
             </Avatar>
           </a>
-          <span className="text-muted-foreground">.</span>
+          .
         </motion.p>
 
         <motion.div
@@ -226,7 +227,7 @@ export default function Hero() {
 
         {/* Margins step 16 → 32 → 48 → 64 → 80px, which is how much of the art
             panel stays visible around the frame at each breakpoint. */}
-        <Card className="relative mx-4 overflow-hidden rounded-card border-border/60 bg-card/95 p-1.5 shadow-[0_40px_90px_-50px_oklch(0_0_0/0.55)] backdrop-blur-sm sm:mx-8 md:mx-12 md:rounded-panel md:p-2 lg:mx-16 lg:rounded-[1.75rem] xl:mx-20">
+        <Card className="relative mx-4 min-w-0 overflow-hidden rounded-card border-border/60 bg-card/95 p-1.5 shadow-[0_40px_90px_-50px_oklch(0_0_0/0.55)] backdrop-blur-sm sm:mx-8 md:mx-12 md:rounded-panel md:p-2 lg:mx-16 lg:rounded-[1.75rem] xl:mx-20">
           <CardContent className="overflow-hidden rounded-[1.125rem] border border-border/60 bg-card p-0 md:rounded-[1.5rem]">
             {/* No browser chrome — the frame itself is the window, so the video
                 reads as product, not as a screenshot of a browser. */}
@@ -252,7 +253,7 @@ export default function Hero() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="mx-auto mt-20 max-w-5xl md:mt-24 lg:mt-28 xl:mt-32"
+        className="mx-auto mt-20 w-full min-w-0 max-w-5xl md:mt-24 lg:mt-28 xl:mt-32"
       >
         <p className={`text-center text-muted-foreground ${OVERLINE}`}>
           Featured on

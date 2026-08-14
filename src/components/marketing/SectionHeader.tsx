@@ -37,7 +37,7 @@ export default function SectionHeader({
       viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.55, ease: EASE }}
       className={cn(
-        "max-w-2xl",
+        "w-full min-w-0 max-w-2xl",
         centered ? "mx-auto text-center" : "text-left",
         className,
       )}
@@ -57,7 +57,7 @@ export default function SectionHeader({
 
       {/* Same display treatment as ReadyCTA so every large heading on the page
           is one type style: medium first line, regular muted second line. */}
-      <h2 className="font-heading mt-4 text-[1.875rem] leading-[1.08] font-medium tracking-[-0.032em] text-balance sm:text-[2.25rem] md:text-[2.5rem] md:leading-[1.06] lg:text-[2.75rem]">
+      <h2 className="font-heading mt-4 w-full text-[1.875rem] leading-[1.08] font-medium tracking-[-0.032em] text-balance sm:text-[2.25rem] md:text-[2.5rem] md:leading-[1.06] lg:text-[2.75rem]">
         {title}
         {titleMuted && (
           <span className="block font-normal text-muted-foreground">
