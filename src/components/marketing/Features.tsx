@@ -189,7 +189,7 @@ function ContentPreview() {
         {library.map((item) => (
           <li
             key={item.caption}
-            className="rounded-[1.25rem] border bg-secondary/70 p-3"
+            className="rounded-[1.25rem] bg-secondary/70 p-3"
           >
             <p className="text-xs leading-4 text-muted-foreground">
               {item.status}

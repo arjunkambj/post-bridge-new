@@ -21,7 +21,6 @@ const links = [
   { label: "Integrations", href: "#integrations" },
   { label: "FAQ", href: "#faq" },
   { label: "Tools", href: "#tools" },
-  { label: "API", href: "#api" },
 ];
 
 export default function Navbar() {

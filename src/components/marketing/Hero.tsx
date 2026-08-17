@@ -19,7 +19,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { PLATFORM_ICON, platforms } from "./platforms";
 import { ART_FILTER, OVERLINE } from "./rhythm";
 import Section from "./Section";
-import VideoPlayer from "./VideoPlayer";
 
 const agents = [
   { icon: "simple-icons:openai", color: "#412991", label: "OpenAI" },
@@ -202,7 +201,7 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* Video mockup, set on the same painterly canvas the section panels use */}
+      {/* Product screenshot, set on the same painterly canvas the section panels use */}
       <motion.div
         ref={stageRef}
         style={{ y: stageY }}
@@ -211,11 +210,8 @@ export default function Hero() {
         transition={{ duration: 0.7, delay: 0.35, ease: EASE }}
         className="relative mx-auto mt-20 w-full md:mt-24 lg:mt-28 xl:mt-32"
       >
-        {/* Art panel the frame sits on — a defined, saturated surface, distinct
-            from the soft page-wide wash behind it. Pinned to the section's
-            content column so it lines up with every other panel on the page;
-            the frame of visible art comes from the card's own margins below. */}
-        <div className="absolute inset-x-0 -top-8 -bottom-8 overflow-hidden rounded-panel sm:-top-10 md:-top-12 lg:-top-16 xl:-top-20 xl:-bottom-10">
+        {/* Meadow is padding on this panel, 16 → 32 → 48 → 64 → 80px. */}
+        <div className="relative overflow-hidden rounded-panel px-4 py-8 sm:px-8 sm:py-10 md:px-12 md:py-12 lg:px-16 lg:py-16 xl:px-20 xl:pt-20 xl:pb-10">
           <Image
             src="/hero-panel.png"
             alt=""
@@ -224,24 +220,20 @@ export default function Hero() {
             sizes="(max-width: 1280px) 100vw, 1200px"
             className={ART_FILTER}
           />
-        </div>
-
-        {/* Margins step 16 → 32 → 48 → 64 → 80px, which is how much of the art
-            panel stays visible around the frame at each breakpoint. */}
-        <Card className="relative mx-4 min-w-0 overflow-hidden rounded-card bg-card border border-border/50 backdrop-blue-md p-1.5  sm:mx-8 md:mx-12 md:rounded-panel md:p-2 lg:mx-16 lg:rounded-[1.75rem] xl:mx-20">
-          <CardContent className="overflow-hidden rounded-[1.125rem]  border border-border/50 bg-card p-0 md:rounded-[1.5rem]">
-            <div className="relative aspect-video w-full">
-              <VideoPlayer
-                src="/hero.mp4"
-                poster="/hero-poster.jpg"
-                type="video/mp4"
-                label="Post Bridge demo"
-                fit="cover"
-                className="[&>video]:top-[-0.6%] [&>video]:h-[100.6%]"
+          <Card className="relative min-w-0 gap-0 overflow-hidden bg-card/20 rounded-card border border-border/50 bg-card py-0 shadow-[0_24px_64px_-20px_rgba(24,24,27,0.35)] md:rounded-panel md:shadow-[0_28px_72px_-24px_rgba(24,24,27,0.38)] lg:rounded-[1.75rem]">
+            <CardContent className="p-0">
+              <Image
+                src="/hero-m3.png"
+                alt="Post Bridge dashboard"
+                width={1672}
+                height={941}
+                priority
+                sizes="(max-width: 1280px) 100vw, 1200px"
+                className="h-auto w-full"
               />
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+          </Card>
+        </div>
       </motion.div>
 
       {/* Featured on — muted brand logotypes, no cards */}
